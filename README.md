@@ -2,7 +2,7 @@
 
 Three small data files, nine plain-English questions, a published answer key
 and a scorer, for checking whether an AI data-analysis tool gets the numbers
-right. **This kit is published by the maker of AnalyzeData, which is one of the
+right. **This kit is published by the maker of [AnalyzeData](https://analyzedata.io), which is one of the
 tools it is used to test. That is a conflict of interest.** Every file,
 question, answer, scoring rule and raw model output is in this repository so
 that any result can be checked, disputed or rerun without taking our word for
