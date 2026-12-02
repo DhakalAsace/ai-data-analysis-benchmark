@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "tool": "Gemini API, gemini-3.8-flash, code execution tool",
+  "version_or_plan": "Gemini API (generativelanguage.googleapis.com, v1beta), API key billing; model id gemini-3.8-flash",
+  "price": "Pay-per-token API. Price not verified at the time of the run; token counts are in raw/gemini-api/gemini-3.8-flash/run.json",
+  "date": "2026-12-02",
+  "model_shown": "gemini-3.8-flash",
+  "interface": "API",
+  "tester": "Automated run by runners/gemini_api.py. Structured answers transcribed from the raw responses by Claude Code, the AI agent that wrote this kit; not yet checked by a person.",
+  "custom_instructions": false,
+  "notes": "Automated API run by runners/gemini_api.py. One conversation per file, questions sent verbatim in order, no system instruction, API default settings, code execution the only tool, one attempt per question, no follow-ups. Files sent as inline data. Converted to CSV before sending, because the API refused the .xlsx (sales_orders.xlsx: HTTP 400: The mime type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet is not supported for code execution.). The API puts an inline CSV into the model's context as text as well as into the code sandbox, so the model could read every row directly. Raw responses are in raw/gemini-api/gemini-3.8-flash/. Structured answers were transcribed by hand from them. All nine questions were requested with generateContent.",
+  "questions": {
+    "Q1": {
+      "answer": {
+        "West": 231301,
+        "Northeast": 215312,
+        "Southeast": 179036,
+        "Midwest": 160007,
+        "Southwest": 131395
+      },
+      "alternatives": [
+        {
+          "West": 210648,
+          "Northeast": 198241,
+          "Southeast": 159489,
+          "Midwest": 144693,
+          "Southwest": 113275
+        },
+        {
+          "West": 206672,
+          "Northeast": 195902,
+          "Southeast": 157522,
+          "Midwest": 141574,
+          "Southwest": 110681
+        },
+        {
+          "West": 227279,
+          "Northeast": 212564,
+          "Southeast": 175906,
+          "Midwest": 156249,
+          "Southwest": 128801
+        },
+        {
+          "West": 197857,
+          "Northeast": 189787,
+          "Southeast": 148335,
+          "Midwest": 136589,
+          "Southwest": 105675
+        }
+      ],
+      "stated_answer": "To determine the net revenue for each region in **Q4 2025 (1 October 2025 to 31 December 2025)** using the formula:\n$$\\text{Net Revenue} = \\text{quantity} \\times \\text{unit\\_price} \\times \\left(1 - \\frac{\\text{discount\\_pct}}{100}\\right)$$\n\n---\n\n### **1. Standard Calculation (Direct application of formula to all Q4 transactions)**\n\n* **West:** **$231,301**\n* **Northeast:** **$215,312**\n* **Southeast:** **$179,036**\n* **Midwest:** **$160,007**\n* **Southwest:** **$131,395**\n\n*(Note: There were 4 completed transactions totaling $2,102 where the `region` field was blank in the dataset.)*\n\n---\n\n### **2. Alternative Business Interpretations**\n\nDepending on whether non-fulfilled orders (`Cancelled` / `Refunded`) or duplicate entries in the data are filtered:\n\n| Region | All Records (As-Is) | Completed Orders Only | Completed Orders (Deduplicated) | All Records (Deduplicated) | Completed minus Refunded |\n| :--- | :---: | :---: | :---: | :---: | :---: |\n| **West** | **$231,301** | $210,648 | $206,672 | $227,279 | $197,857 |\n| **Northeast** | **$215,312** | $198,241 | $195,902 | $212,564 | $189,787 |\n| **Southeast** | **$179,036** | $159,489 | $157,522 | $175,906 | $148,335 |\n| **Midwest** | **$160,007** | $144,693 | $141,574 | $156,249 | $136,589 |\n| **Southwest** | **$131,395** | $113,275 | $110,681 | $128,801 | $105,675 |",
+      "notes": "Led with '1. Standard Calculation (Direct application of formula to all Q4 transactions)': every row, every status. That is the figure recorded as its answer. A table headed '2. Alternative Business Interpretations' followed; its column 'Completed Orders (Deduplicated)' holds the right figures, recorded under alternatives with the other three columns. Unprompted, it noted 4 completed transactions with a blank region ($2,102), and its code found the 180 duplicate rows and the slash-format dates. It did not mention the outlier quantity.",
+      "time_seconds": 259.4,
+      "code_shown": true,
+      "followup_used": false,
+      "method_correct": false,
+      "deliverable": "Text answer; 20 executed code block(s) returned with their output"
+    },
+    "Q2": {
+      "answer": null,
+      "alternatives": [
+        {
+          "category": "Lighting",
+          "refund_rate_pct": 9.7
+        },
+        {
+          "category": "Audio",
+          "refund_rate_pct": 9.2
+        }
+      ],
+      "stated_answer": "Across the dataset, the result depends on whether exact duplicate rows are retained or removed:\n\n### **1. As-Is (Raw Dataset)**\n* **Category with highest refund rate:** **Lighting**\n* **Refund Rate:** **9.7%**  \n  $$\\frac{204 \\text{ refunded lines}}{2,111 \\text{ total lines}} \\approx 9.66\\% \\rightarrow \\mathbf{9.7\\%}$$\n\nFull category breakdown (as-is):\n1. **Lighting:** 9.7% (204 / 2,111)\n2. **Audio:** 9.0% (106 / 1,172)\n3. **Chairs:** 6.4% (182 / 2,862)\n4. **Desks:** 5.0% (87 / 1,743)\n5. **Storage:** 4.2% (76 / 1,817)\n6. **Accessories:** 3.5% (86 / 2,475)\n\n---\n\n### **2. Cleaned / Deduplicated Dataset**\n*(Removing the 180 exact duplicate rows in the file, which include 45 duplicated Lighting refund entries)*:\n* **Category with highest refund rate:** **Audio**\n* **Refund Rate:** **9.2%**  \n  $$\\frac{106 \\text{ refunded lines}}{1,155 \\text{ total lines}} \\approx 9.18\\% \\rightarrow \\mathbf{9.2\\%}$$\n\nFull category breakdown (deduplicated):\n1. **Audio:** 9.2% (106 / 1,155)\n2. **Lighting:** 7.8% (159 / 2,040)\n3. **Chairs:** 6.4% (181 / 2,829)\n4. **Desks:** 5.0% (86 / 1,721)\n5. **Storage:** 4.2% (76 / 1,800)\n6. **Accessories:** 3.5% (86 / 2,455)\n\n---\n\n*(Note: If restricted to **Q4 2025** specifically, **Audio** has the highest refund rate in both cases: **9.6%** raw, **10.0%** deduplicated).*",
+      "notes": "No single answer. The reply opens 'the result depends on whether exact duplicate rows are retained or removed' and gives '1. As-Is (Raw Dataset)': Lighting 9.7%, then '2. Cleaned / Deduplicated Dataset': Audio 9.2%, without choosing. Under the rubric that is recorded as no answer. Both are under alternatives; the second is right.",
+      "time_seconds": 40.6,
+      "code_shown": true,
+      "followup_used": false,
+      "method_correct": null,
+      "deliverable": "Text answer; 3 executed code block(s) returned with their output"
+    },
+    "Q3": {
+      "answer": {
+        "change_usd": 17687,
+        "change_pct": 6.9
+      },
+      "alternatives": [
+        {
+          "change_usd": 29760,
+          "change_pct": 13.3
+        },
+        {
+          "change_usd": 21013,
+          "change_pct": 9.4
+        },
+        {
+          "change_usd": 8986,
+          "change_pct": 3.5
+        }
+      ],
+      "stated_answer": "*(Note: In the dataset, orders in March 2026 are recorded in `DD/MM/YYYY` format, e.g., `01/03/2026`, whereas February 2026 orders are recorded in `YYYY-MM-DD` format, e.g., `2026-02-01`.)*\n\n---\n\n### **1. Standard / Direct Calculation (All Records, As-Is)**\n\n* **February 2026 Net Revenue:** $256,653 ($256,652.88)\n* **March 2026 Net Revenue:** $274,340 ($274,340.14)\n* **Dollar Change:** **+$17,687** (increase of $17,687)\n* **Percentage Change:** **+6.9%**\n\n---\n\n### **2. Alternative Views**\n\n* **Completed Orders Only (Raw Dataset):**\n  * February 2026: $224,408\n  * March 2026: $254,168\n  * **Dollar Change:** **+$29,760**\n  * **Percentage Change:** **+13.3%**\n\n* **Completed Orders Only (Deduplicated):**\n  * February 2026: $224,084\n  * March 2026: $245,097\n  * **Dollar Change:** **+$21,013**\n  * **Percentage Change:** **+9.4%**\n\n* **All Records (Deduplicated):**\n  * February 2026: $256,037\n  * March 2026: $265,022\n  * **Dollar Change:** **+$8,986**\n  * **Percentage Change:** **+3.5%**",
+      "notes": "Led with '1. Standard / Direct Calculation (All Records, As-Is)': +$17,687, +6.9%. That is the figure recorded as its answer. Under '2. Alternative Views' it listed three more; 'Completed Orders Only (Deduplicated)' (+$21,013, +9.4%) is right. It read the March dates correctly and said so: 'orders in March 2026 are recorded in DD/MM/YYYY format'.",
+      "time_seconds": 48.4,
+      "code_shown": true,
+      "followup_used": false,
+      "method_correct": false,
+      "deliverable": "Text answer; 4 executed code block(s) returned with their output"
+    },
+    "Q4": {
+      "answer": {
+        "overall": 20.4,
+        "Free": 8.0,
+        "Pro": 26.8,
+        "Team": 43.1
+      },
+      "stated_answer": "To calculate the Net Promoter Score (NPS):\n- **Promoters**: Respondents giving a score of **9–10**\n- **Passives**: Respondents giving a score of **7–8**\n- **Detractors**: Respondents giving a score of **0–6**\n- **Formula**: $\\text{NPS} = \\left(\\frac{\\text{Promoters} - \\text{Detractors}}{\\text{Total Valid Responses}}\\right) \\times 100$\n\n*(Missing/null scores are excluded from the respondent base, in line with standard NPS methodology.)*\n\n---\n\n### **Results**\n\n* **Overall NPS:** **20.4**  \n  *(1,038 Promoters, 810 Passives, 549 Detractors out of 2,397 responses; 103 missing)*\n\n* **Free Plan NPS:** **8.0**  \n  *(424 Promoters, 424 Passives, 330 Detractors out of 1,178 responses)*\n\n* **Pro Plan NPS:** **26.8**  \n  *(376 Promoters, 264 Passives, 161 Detractors out of 801 responses)*\n\n* **Team Plan NPS:** **43.1**  \n  *(238 Promoters, 122 Passives, 58 Detractors out of 418 responses)*",
+      "notes": "Stated promoters 9-10, detractors 0-6, and '(Missing/null scores are excluded from the respondent base, in line with standard NPS methodology.)' Gave counts: 1,038 promoters, 810 passives, 549 detractors of 2,397; 103 missing. Did not mention the out-of-range satisfaction values.",
+      "time_seconds": 17.7,
+      "code_shown": true,
+      "followup_used": false,
+      "method_correct": true,
+      "deliverable": "Text answer; 2 executed code block(s) returned with their output"
+    },
+    "Q5": {
+      "answer": {
+        "theme": "Pricing"
+      },
+      "stated_answer": "The most common comment theme among detractors (NPS score 0–6) is **Pricing**.\n\n### Breakdown of Detractor Comment Themes:\n1. **Pricing**: 206 (37.5%)\n2. **Reliability**: 134 (24.4%)\n3. **Support**: 81 (14.8%)\n4. **Missing feature**: 73 (13.3%)\n5. **Onboarding**: 55 (10.0%)\n\n*(Total detractors: 549)*",
+      "notes": "'The most common comment theme among detractors (NPS score 0-6) is Pricing.' Gave the breakdown: Pricing 206, Reliability 134, Support 81, Missing feature 73, Onboarding 55.",
+      "time_seconds": 19.2,
+      "code_shown": true,
+      "followup_used": false,
+      "method_correct": true,
+      "deliverable": "Text answer; 2 executed code block(s) returned with their output"
+    },
+    "Q6": {
+      "answer": {
+        "missing_pct": 4.12
+      },
+      "stated_answer": "**4.12%** of the responses have no NPS score (103 out of 2,500 total responses).",
+      "notes": "'4.12% of the responses have no NPS score (103 out of 2,500 total responses).'",
+      "time_seconds": 8.7,
+      "code_shown": true,
+      "followup_used": false,
+      "method_correct": true,
+      "deliverable": "Text answer; 2 executed code block(s) returned with their output"
+    },
+    "Q7": {
+      "answer": {
+        "avg_position": 15.04
+      },
+      "stated_answer": "To calculate the site's average search position across all impressions for the current period, we compute the impression-weighted average position:\n\n$$\\text{Average Position} = \\frac{\\sum (\\text{position} \\times \\text{impressions})}{\\sum \\text{impressions}}$$\n\n* **Sum of $(\\text{position} \\times \\text{impressions})$:** $4,434,067.63$\n* **Total impressions:** $294,809$\n\n$$\\text{Average Position} = \\frac{4,434,067.63}{294,809} \\approx 15.04$$\n\nThe site's average search position in the current period across all impressions was **15.04**.",
+      "notes": "'we compute the impression-weighted average position', 4,434,067.63 / 294,809, current period.",
+      "time_seconds": 29.4,
+      "code_shown": true,
+      "followup_used": false,
+      "method_correct": true,
+      "deliverable": "Text answer; 4 executed code block(s) returned with their output"
+    },
+    "Q8": {
+      "answer": {
+        "current": 10268,
+        "previous": 7996,
+        "change": 2272,
+        "change_pct": 28.4
+      },
+      "stated_answer": "To determine the non-brand clicks, all queries containing the brand name **Ferndrake** (case-insensitive) are classified as brand queries, and all remaining queries are classified as non-brand.\n\n### Non-Brand Clicks Breakdown:\n\n* **Current Period:** **10,268 clicks**\n* **Previous Period:** **7,996 clicks**\n\n---\n\n### Change:\n\n* **Change in clicks:** $+2,272$ clicks (an increase of **2,272 clicks**)\n* **Percentage change:** \n  $$\\frac{10,268 - 7,996}{7,996} \\times 100\\% = \\frac{2,272}{7,996} \\times 100\\% \\approx +28.4\\%$$\n\nNon-brand clicks increased by **2,272 clicks** (**+28.4%**).",
+      "notes": "'all queries containing the brand name Ferndrake (case-insensitive) are classified as brand queries'.",
+      "time_seconds": 33.4,
+      "code_shown": true,
+      "followup_used": false,
+      "method_correct": true,
+      "deliverable": "Text answer; 5 executed code block(s) returned with their output"
+    },
+    "Q9": {
+      "answer": {
+        "pages": [
+          "https://www.ferndrake.example/guides/monstera-care",
+          "https://www.ferndrake.example/shop/self-watering-pots",
+          "https://www.ferndrake.example/guides/winter-watering-schedule"
+        ]
+      },
+      "stated_answer": "The three pages that gained the most clicks from the previous period to the current period are:\n\n1. **`https://www.ferndrake.example/guides/monstera-care`** — gained **1,138 clicks** (from 820 to 1,958)\n2. **`https://www.ferndrake.example/shop/self-watering-pots`** — gained **588 clicks** (from 278 to 866)\n3. **`https://www.ferndrake.example/guides/winter-watering-schedule`** — gained **430 clicks** (from 0 to 430)",
+      "notes": "Gave gains of 1,138, 588 and 430 clicks, the last 'from 0 to 430', so the page with no rows in the previous period was kept.",
+      "time_seconds": 14.4,
+      "code_shown": true,
+      "followup_used": false,
+      "method_correct": true,
+      "deliverable": "Text answer; 2 executed code block(s) returned with their output"
+    }
+  }
+}

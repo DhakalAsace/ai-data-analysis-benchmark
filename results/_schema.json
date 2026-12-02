@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "results.schema.json",
+  "title": "One tool's results for the nine benchmark questions",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "tool",
+    "version_or_plan",
+    "date",
+    "questions"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "tool": {
+      "type": "string",
+      "description": "Product name as sold. An API run is labelled as an API run, for example 'Gemini API, <model>, code execution tool', never as the consumer app."
+    },
+    "version_or_plan": {
+      "type": "string",
+      "description": "Plan or version used."
+    },
+    "price": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "What that plan cost on the day, or the billing basis for an API."
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Day of the run."
+    },
+    "model_shown": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Model name displayed by the interface, if any."
+    },
+    "interface": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "web app, desktop app, mobile app or API."
+    },
+    "tester": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Who ran it."
+    },
+    "custom_instructions": {
+      "type": "boolean",
+      "description": "Must be false for a valid run."
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Anything that applies to the whole run, such as a file conversion."
+    },
+    "questions": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^Q[1-9]$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/question"
+      }
+    }
+  },
+  "$defs": {
+    "question": {
+      "type": "object",
+      "required": [
+        "answer",
+        "stated_answer",
+        "notes",
+        "time_seconds",
+        "code_shown"
+      ],
+      "properties": {
+        "answer": {
+          "description": "The tool's answer as structured values, with the part names used in answers.json. null if the tool gave no answer. Numbers may be numbers or strings such as '$141,574' or '9.4%'.",
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/answer_object"
+            }
+          ]
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/answer_object"
+          },
+          "default": [],
+          "description": "Other figures the reply offered without presenting them as its answer, in the same form as 'answer'. Recorded so a reader can see when the right figures were present but not chosen. Does not change the verdict."
+        },
+        "stated_answer": {
+          "type": "string",
+          "description": "The tool's own words for its answer, verbatim."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Free text: what the tester saw, how the answer was transcribed."
+        },
+        "time_seconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "From sending the question to the end of the reply."
+        },
+        "code_shown": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Whether executed code or a formula was shown without being asked."
+        },
+        "followup_used": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether the one permitted follow-up was used."
+        },
+        "method_correct": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "default": null,
+          "description": "true only if the tool's reply or shown code covers every step in required_method for the question in answers.json."
+        },
+        "deliverable": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "What the tool handed back: text, table, chart, file, notebook."
+        }
+      }
+    },
+    "answer_object": {
+      "type": "object",
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

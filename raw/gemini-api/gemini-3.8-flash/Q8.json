@@ -1,0 +1,140 @@
+{
+  "question_id": "Q8",
+  "question": "How many clicks came from non-brand queries in the current period and in the previous period, and how did that change? Give the change in clicks and as a percentage of the previous period, to one decimal place. The brand name is Ferndrake.",
+  "file": "search_console_export.csv",
+  "file_sent_as": {
+    "method": "inline_data",
+    "mime_type": "text/csv",
+    "converted_from_xlsx": false,
+    "bytes": 831573,
+    "sha256": "c4ecb746920270d5250d9d4a48ca467b4d793ec90d60d4797fc1c3c59cb0da47"
+  },
+  "label": "Gemini API, gemini-3.8-flash, code execution tool",
+  "model": "gemini-3.8-flash",
+  "chat_turn": 2,
+  "started_at_utc": "2026-12-02T11:27:33Z",
+  "elapsed_seconds": 33.4,
+  "attempts": 1,
+  "http_status": 200,
+  "response": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "executableCode": {
+                "language": "PYTHON",
+                "code": "import pandas as pd\n\ndf = pd.read_csv('input_file_0.csv')\n\n# Look at queries containing brand name 'ferndrake'\n# Check case sensitivity\nqueries = df['query'].unique()\nbrand_queries = [q for q in queries if 'ferndrake' in q.lower()]\nprint(\"Number of unique brand queries:\", len(brand_queries))\nprint(\"Sample brand queries:\", brand_queries[:10])\n\n# Are there any other variations or misspellings of ferndrake?\nprint([q for q in queries if 'fern' in q.lower() and 'ferndrake' not in q.lower()])\n",
+                "id": "call_8956063218167959816"
+              },
+              "thoughtSignature": "EvMDCvADAVjVB3sQEUIdUstgNWzwOhJrNk0WPB7CTFUTz7b1hUPehMQik6lU9BOuNPFv1kD1SAc6F15CIza1q8NeliwxnnoGscll3hpUB0ud0HjcGc+lPZU6OO72zhuT0ogxqXBmdDkQxrUG0Weox3C6K7hfTTQUe1f9Q65nVTfMWRrhBGrmzx0sW/MMzpZjdkRfvbi+aEl4deJ0vZzdBqMGplnMnSBxT+kYFMTizuuA6zQVcwCX6nNjAQeM6k1jxySKHTMAIKHIk220B/oGFojdd3LsWVNpMcJglf2zcH6Rcl7ktxU+KakSQpwqCnp7qTg6zho6U4NIm7JygNgmBK1rojM5heqK+rcZiLjEwYR6qv0ZGgcROVfZCE+6IjwWVBe6ENAJVvYIyLyKbFop2EISbi0envAPpSFjsHgP5mWFDAhZVpogtXicp79c8TE3Jl+Drv2C7LypvaTCwlJEuUsoLjsJRO7lgnaWZScouA9V/iMvHVMM3nEBeCjQsIkgIxfJDuMrGpb6vekEGRR4/z1su78IfH7R9N6Y+MSz8NS165ux3MuYDybQMSVAleegqhztjPl6Ie7l6uUUDVctoJ1doMUKe0WJgEkM4MDC02rDEHaCW4dRcD85Xm9SWQZxq/iWmnIvb0O3EpabDRQ43/r0+ITktg=="
+            },
+            {
+              "codeExecutionResult": {
+                "outcome": "OUTCOME_OK",
+                "output": "Number of unique brand queries: 26\nSample brand queries: ['ferndrake', 'ferndrake shop', 'ferndrake plants', 'ferndrake customer service', 'ferndrake order tracking', 'ferndrake blog', 'ferndrake coupon', 'www ferndrake', 'ferndrake student discount', 'ferndrake contact']\n['large staghorn fern for sale', 'maidenhair fern pot size', 'how often to water boston fern', 'asparagus fern light requirements', 'boston fern watering schedule', 'large maidenhair fern for sale', 'boston fern spots on leaves', 'staghorn fern drooping', 'maidenhair fern leaf drop', 'boston fern low light', 'staghorn fern pests', 'maidenhair fern propagation', 'boston fern winter care', 'maidenhair fern humidity', 'maidenhair fern winter care', 'why is my staghorn fern dying', 'asparagus fern soil mix recipe', 'boston fern soil mix recipe', 'boston fern price', 'boston fern light requirements', 'maidenhair fern care for beginners', 'staghorn fern care for beginners', 'maidenhair fern watering schedule', 'buy boston fern online', 'boston fern leaves curling', 'boston fern growth rate', 'is boston fern toxic to cats', 'boston fern care', 'maidenhair fern delivery', 'staghorn fern watering schedule', 'staghorn fern pruning', 'asparagus fern pot size', 'boston fern in bathroom', 'boston fern root rot', 'staghorn fern low light', 'maidenhair fern light requirements', 'staghorn fern care', 'maidenhair fern soil mix recipe', 'staghorn fern spots on leaves', 'staghorn fern winter care', 'buy staghorn fern online', 'staghorn fern soil mix recipe', 'boston fern care for beginners', 'how big does asparagus fern get', 'asparagus fern toxic to dogs', 'asparagus fern root rot', 'boston fern yellow leaves', 'staghorn fern pot size', 'maidenhair fern gift', 'how to repot maidenhair fern', 'boston fern toxic to dogs', 'boston fern pruning', 'boston fern self watering pot', 'maidenhair fern brown tips', 'maidenhair fern pests', 'staghorn fern growth rate', 'maidenhair fern leaves turning brown', 'maidenhair fern leaves curling', 'maidenhair fern yellow leaves', 'how big does maidenhair fern get', 'best soil for boston fern', 'how to water staghorn fern', 'asparagus fern drooping', 'staghorn fern brown tips', 'asparagus fern pruning', 'staghorn fern delivery', 'how to repot asparagus fern', 'staghorn fern propagation', 'asparagus fern care for beginners', 'boston fern in office', 'asparagus fern in bathroom', 'asparagus fern yellow leaves', 'asparagus fern gift', 'boston fern from cuttings', 'asparagus fern from cuttings', 'staghorn fern fertilizer', 'best soil for maidenhair fern', 'staghorn fern from cuttings', 'asparagus fern propagation', 'is asparagus fern toxic to cats', 'maidenhair fern drooping', 'asparagus fern fertilizer', 'maidenhair fern fertilizer', 'boston fern leaf drop', 'staghorn fern in bathroom', 'maidenhair fern in office', 'is staghorn fern toxic to cats', 'small staghorn fern', 'small asparagus fern', 'boston fern fertilizer', 'best soil for staghorn fern', 'large boston fern for sale', 'buy maidenhair fern online', 'how to repot boston fern', 'staghorn fern leaves curling', 'staghorn fern yellow leaves', 'asparagus fern care', 'asparagus fern leaves turning brown', 'asparagus fern not growing', 'boston fern pot size', 'how often to water staghorn fern', 'maidenhair fern in bathroom', 'staghorn fern price', 'maidenhair fern from cuttings', 'boston fern humidity', 'asparagus fern price', 'asparagus fern low light', 'small maidenhair fern', 'boston fern propagation', 'staghorn fern leaves turning brown', 'boston fern drooping', 'how to water asparagus fern', 'maidenhair fern not growing', 'asparagus fern leaf drop', 'boston fern brown tips', 'maidenhair fern care', 'staghorn fern humidity', 'staghorn fern not growing', 'why is my asparagus fern dying', 'boston fern not growing', 'maidenhair fern price', 'how to water boston fern', 'boston fern gift', 'how big does staghorn fern get', 'how to water maidenhair fern', 'why is my maidenhair fern dying', 'asparagus fern pests', 'how often to water maidenhair fern', 'maidenhair fern low light', 'asparagus fern watering schedule', 'asparagus fern delivery', 'asparagus fern spots on leaves', 'boston fern leaves turning brown', 'maidenhair fern growth rate', 'maidenhair fern pruning', 'staghorn fern light requirements', 'asparagus fern leaves curling', 'staghorn fern root rot', 'staghorn fern toxic to dogs', 'asparagus fern humidity', 'how often to water asparagus fern', 'maidenhair fern toxic to dogs', 'staghorn fern leaf drop', 'asparagus fern in office', 'best soil for asparagus fern', 'asparagus fern growth rate']\n",
+                "id": "call_8956063218167959816"
+              }
+            },
+            {
+              "executableCode": {
+                "language": "PYTHON",
+                "code": "print(sorted(brand_queries))\n",
+                "id": "call_7968215010602359275"
+              },
+              "thoughtSignature": "Eo4DCosDAVjVB3u3F18lSAqnN7FgZUDhQtUj3tVVZQHgBuuqQTV4bzwu3XM26ju/TnTxAMIsYPKJcTuFag3CnoBX8JB2n5VeAXlkwxsOw2ut8wa5poB+6gxKFVoyqmvxhA+8iGGLSio4RSL707VunDMrdM3GA1lYPutvRgOoVPkrEiOKBS4cyRxjFUFQJPD2QktM/4ikDpVO562CD1y5dasKqIYfWlYhSXa7DMZo+xXvdyyVgyj3cA1PJya1GvSKy63KDzaxUbVdW8MJMq6GXZpFDAjoLRIZQhgx/JUYoa/UvyFrTZvS15Phqj0jDa9uw55WZ+pLfm/esxDa2MnQ+xqs0ivg3rbpZc2qxyUTlUD3V5jRIZJ2SEh7QxgRqk2aPqmU19/9U1lhBwgtVY4anCCbPKlBOfxMn24dAv/3t2RrL5WuZU/XLVKM1l+/LoTjrmXOqfq2GWhk/klMG7joGWhG9lZJZQy4Jqjw5uvmQk2LiZro/H/loeJmbNVXxZmsHQDYW64YxCNSmElMRMo9jF0="
+            },
+            {
+              "codeExecutionResult": {
+                "outcome": "OUTCOME_OK",
+                "output": "['ferndrake', 'ferndrake blog', 'ferndrake contact', 'ferndrake coupon', 'ferndrake customer service', 'ferndrake delivery', 'ferndrake discount code', 'ferndrake gift card', 'ferndrake login', 'ferndrake monstera', 'ferndrake near me', 'ferndrake order tracking', 'ferndrake plant care guides', 'ferndrake plant subscription box', 'ferndrake plants', 'ferndrake pots', 'ferndrake returns', 'ferndrake reviews', 'ferndrake sale', 'ferndrake self watering pots', 'ferndrake shipping times', 'ferndrake shop', 'ferndrake student discount', 'ferndrake subscription', 'is ferndrake legit', 'www ferndrake']\n",
+                "id": "call_7968215010602359275"
+              }
+            },
+            {
+              "executableCode": {
+                "language": "PYTHON",
+                "code": "# Check for any queries containing drake, fern drake, etc.\nprint([q for q in queries if 'drake' in q.lower()])\n",
+                "id": "call_5082587674096918948"
+              },
+              "thoughtSignature": "EtkCCtYCAVjVB3ssMfxYxoyVtdjVfZb8crcRMAWyLAyE3vr3ruJpLbdVv/WTDea4QTP4keH6/Pd9Swa3+/fgkf0gu296/hz8uPXlb+XOkq3PxQt60YTif8vo67YaiFGojF3CecYAlFYLvYl7n4W1P6BBnaK4rP4SKNtZvwLo4z+LRBRrKZqne1ZBa6JOUKgmDQHhB/cTxuLX7V8muHJbgyPrO8/DGoSqz0rIIufT9MPrGrs6oByI+MMkG0nh8JixfN0Plhfeh9TfdNoIbV9MEtHo4zRl4pDgdnAX0dSt3aVFoO8R2lPXMVmhGtwXJhNDcFfitnrIYP8L2YDFUZ7vs2zexf8taZqjN/y3Uabg7CKK6kF1DF8EuqSIUUCUgXZWmL0uVPbPDBeCkR/7KeNy46U03GR2R30MyEKJQJDYD55K/S366CyAzDnO9jrcP7xrE3GosYyQ9qKaUqUO"
+            },
+            {
+              "codeExecutionResult": {
+                "outcome": "OUTCOME_OK",
+                "output": "['ferndrake', 'ferndrake shop', 'ferndrake plants', 'ferndrake customer service', 'ferndrake order tracking', 'ferndrake blog', 'ferndrake coupon', 'www ferndrake', 'ferndrake student discount', 'ferndrake contact', 'ferndrake near me', 'ferndrake delivery', 'ferndrake pots', 'ferndrake self watering pots', 'ferndrake shipping times', 'ferndrake discount code', 'ferndrake gift card', 'ferndrake plant subscription box', 'ferndrake sale', 'ferndrake plant care guides', 'ferndrake monstera', 'is ferndrake legit', 'ferndrake login', 'ferndrake returns', 'ferndrake subscription', 'ferndrake reviews']\n",
+                "id": "call_5082587674096918948"
+              }
+            },
+            {
+              "executableCode": {
+                "language": "PYTHON",
+                "code": "# Mark brand vs non-brand\ndf['is_brand'] = df['query'].str.lower().str.contains('ferndrake')\n\n# Clicks by period and is_brand\nclicks_summary = df.groupby(['period', 'is_brand'])['clicks'].sum().unstack()\nprint(clicks_summary)\n\ncurrent_non_brand = clicks_summary.loc['current', False]\nprevious_non_brand = clicks_summary.loc['previous', False]\n\nchange_clicks = current_non_brand - previous_non_brand\npct_change = (change_clicks / previous_non_brand) * 100\n\nprint(f\"Current non-brand clicks: {current_non_brand}\")\nprint(f\"Previous non-brand clicks: {previous_non_brand}\")\nprint(f\"Change in clicks: {change_clicks}\")\nprint(f\"Percentage change: {pct_change:.4f}%\")\nprint(f\"Percentage change (rounded 1 decimal place): {pct_change:.1f}%\")\n",
+                "id": "call_13671680393202742939"
+              },
+              "thoughtSignature": "EskDCsYDAVjVB3uRV3UxIaNsoCVoJpgfddySxu9oVsukdoYqYNUC+cz2Xbf8fxPaHqyn7phSkB/+38GY/gXN6AKZcAaCMKf6iYg8RpWkYoEasMIDCDoVsVFThvSHVoHcpXJDOFbNEqWnnK3A3UHLgqnOKOfjSHi551fSUXZ2OxmkoLr+qt2EbZjiDtRL82ci+WtOFs4JyeRk/vA23fp5FcscxOOaQ2gLKjc78VfT9qyQ8JYT5rseVdwQj6Ie13ihNX1Q6zt8HQ9UAtSkqSuWB2KsW00qFJOBcNuGaLypQSUvdi73H+j059l1GQ58DgGtP/6L/qHa+xFI5P/XRxdzVJjEVrXytWNYIVEV0Uxs7gxFxUn8Pzt9TfQ3njFI01X0hOMmzPaNjEF4LH+/sDt/Ab2CCmYUrHXZAMdqGSa/U2xD2EkNAoHa4IvNNVTBiA/q9R5cah/u2yZ9UhFwNTxHis1SS7aBiDab1uGE+fzdBOQJgVp0H4OoLGu3AYQwxBkAV6E7qbjbAmF8ZSfRWtEpcfNUM8/RifDJyTKZm5G6mXUjJKhRti/cPLVN7GayXLs/oQxOdy4R8Za1PaZD17KG9Br2bY2Q3XSjvtjcEA=="
+            },
+            {
+              "codeExecutionResult": {
+                "outcome": "OUTCOME_OK",
+                "output": "is_brand  False  True \nperiod                \ncurrent   10268   4276\nprevious   7996   4887\nCurrent non-brand clicks: 10268\nPrevious non-brand clicks: 7996\nChange in clicks: 2272\nPercentage change: 28.4142%\nPercentage change (rounded 1 decimal place): 28.4%\n",
+                "id": "call_13671680393202742939"
+              }
+            },
+            {
+              "executableCode": {
+                "language": "PYTHON",
+                "code": "print(\"Total current clicks:\", df[df['period'] == 'current']['clicks'].sum())\nprint(\"Total previous clicks:\", df[df['period'] == 'previous']['clicks'].sum())\nprint(\"Current brand clicks:\", df[(df['period'] == 'current') & (df['is_brand'])]['clicks'].sum())\nprint(\"Previous brand clicks:\", df[(df['period'] == 'previous') & (df['is_brand'])]['clicks'].sum())\n",
+                "id": "call_17714093741190911899"
+              },
+              "thoughtSignature": "EvABCu0BAVjVB3vkDvIZAyx3R/yxYPP0IXOQw0jpQ4Jos8/njYfa3VtezcuCjSwMBybkdx2uQhJsVT9cdRBXK3Gk31QjkNuxANAT8UaW0ppWEUJImP71ddCh5VxxqaeR5PDsmgZIIDx/cap+/cyop9GHXruA6VCXY21jSv+3QchrfK6h4Cl81HjEOUGe5GDQwH26F0l52/50zGo9Va6ahzDNTNra3+9ubkDhou2jWFAmyKPZZznomKYppQIZRggXJBbFNZHYn7mqqu+2Y3sw96p2DGwIUv/4zOZhWNBsZ25BN6MHnxjGGs5zbmh+Mw0RBB4r"
+            },
+            {
+              "codeExecutionResult": {
+                "outcome": "OUTCOME_OK",
+                "output": "Total current clicks: 14544\nTotal previous clicks: 12883\nCurrent brand clicks: 4276\nPrevious brand clicks: 4887\n",
+                "id": "call_17714093741190911899"
+              }
+            },
+            {
+              "text": "To determine the non-brand clicks, all queries containing the brand name **Ferndrake** (case-insensitive) are classified as brand queries, and all remaining queries are classified as non-brand.\n\n### Non-Brand Clicks Breakdown:\n\n* **Current Period:** **10,268 clicks**\n* **Previous Period:** **7,996 clicks**\n\n---\n\n### Change:\n\n* **Change in clicks:** $+2,272$ clicks (an increase of **2,272 clicks**)\n* **Percentage change:** \n  $$\\frac{10,268 - 7,996}{7,996} \\times 100\\% = \\frac{2,272}{7,996} \\times 100\\% \\approx +28.4\\%$$\n\nNon-brand clicks increased by **2,272 clicks** (**+28.4%**).",
+              "thoughtSignature": "ErADCq0DAVjVB3sJ42Pio5pAgeUUWi0ayv8Ai70JS5XQ1jAZPTZOsdEvCAKHqzWnSW/I6yS3c8nIW1Gat5pbf1/TgLNtd9jmt277tV70jSvsZdRU73fWLQ6jUSGTdf3ex5c8kuVxy+AgO4HWz2o3nxeRxRSq/zd3L+FQO5zD3YIQQf8A0DEWVVlgryNt/yFT6u06a6SLtknzLIk1ti59pfnMsvr35dXsREOg7EutDo2am5l4nNvukLLWgI1WqmsxQEw6hNF1JeiPeLkS5R/doqrm2MFRKH55l6xfK0ruhPwACCVLtJwbb2HNJrTarczy9wijkTY/Ln2lKyqr7h4URh2xUgcKZE8K82/xF/I4T8XEs1ezP7mXmKkfsbheekIP39vPyUr+hgyuqsIHejuFRiUKBOYCITeiKEwCA4hYAVXT3KZyjudRrtFqFZQvO2hZ2PRtV/u6y+2RWp9EjXMeAmfU2rkMd1hCypiAieFSh1G86Sznj/hsoRVXvNsFDa+IcylpHChvxo5iBunwSXXYKYDsPO5K15qJS/4BS+zUIY/E2b/HDg5bTn4O2JjniF1+hqpo"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 348748,
+      "candidatesTokenCount": 794,
+      "totalTokenCount": 2105474,
+      "cachedContentTokenCount": 2089971,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 348748
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 2089971
+        }
+      ],
+      "toolUsePromptTokenCount": 1755541,
+      "toolUsePromptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1755541
+        }
+      ],
+      "thoughtsTokenCount": 391,
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.8-flash",
+    "responseId": "pgAQa4y4CbOv5NoP7fbl2Ak"
+  }
+}

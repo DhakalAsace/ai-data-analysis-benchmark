@@ -1,0 +1,92 @@
+{
+  "note": "Throwaway probe, not a benchmark question.",
+  "question": "How many units are there in total in the attached file? Run code on the file to check.",
+  "summary": {
+    "model": "gemini-flash-latest",
+    "file": "probe.csv",
+    "http_status": 200,
+    "elapsed_seconds": 5.3,
+    "attempts": 1,
+    "model_version": "gemini-3.8-flash",
+    "code_blocks_executed": 1,
+    "code_outcomes": [
+      "OUTCOME_OK"
+    ],
+    "answer_mentions_12": true,
+    "usage": {
+      "promptTokenCount": 83,
+      "candidatesTokenCount": 86,
+      "totalTokenCount": 387,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 83
+        }
+      ],
+      "toolUsePromptTokenCount": 172,
+      "toolUsePromptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 172
+        }
+      ],
+      "thoughtsTokenCount": 46,
+      "serviceTier": "standard"
+    },
+    "error": null
+  },
+  "response": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "executableCode": {
+                "language": "PYTHON",
+                "code": "import pandas as pd\n\ndf = pd.read_csv('input_file_0.csv')\nprint(df)\ntotal_units = df['units'].sum()\nprint(\"Total units:\", total_units)\n",
+                "id": "call_2792518024552067749"
+              },
+              "thoughtSignature": "EskCCsYCAVjVB3v8rShnRIQCsjuJ03qUUEbWljt2DbMRGTO1g/4vRh6Z7N1dlRtLmJuQ6UNVqNb9mwFgAFBCv9fzmqnFfz+r3BN8WQK2FGSpth/EkUxgelG0KdtFJMjoDxP1v9qpJaKWGMAkAy2+f+qWUxabXcQho4/m9WVq1bwQq5LQ2oEEOWSka1yQixk51TUganU4E4kLzhQEGcyqWfx84fDFvsV/4DMa+o48m1N8w/xnJVZzPceL/O5my4n/VeYuvxA6R8wjYJm9hw+14kdnsIfO3HXY7OjVBi0oWzcb/FaL8d85bRtXLC4/eVguiPojpx4fKnAuIje1zpylXoM4SiGOAJgHyT6JEKkXTcAjh3+sJM7xn7Bep2qGRBiQkMzToysRiONNIiO/GiKYURkaZWDd1xFMpLoaGUVXXPtmeoGZcD2LXBmHWOo="
+            },
+            {
+              "codeExecutionResult": {
+                "outcome": "OUTCOME_OK",
+                "output": "    item  units\n0  alpha      3\n1   beta      4\n2  gamma      5\nTotal units: 12\n",
+                "id": "call_2792518024552067749"
+              }
+            },
+            {
+              "text": "There are **12** units in total in the file (3 + 4 + 5 = 12).",
+              "thoughtSignature": "Eq0BCqoBAVjVB3v5n56BXWUpOyyoQKPiBJ4KGiP2qJUSqJjFN90UCX0TetwCqh6lPPqOxc5KSi2oBjQpcMfxgg6yHQgSwWgZ0skBtEB6/IBzcQ1Q6t/lt6qF3jS1v8G3jOjKPLvUXmyZkX5Pw3GoNc9+jHyZ4pDDf7f6vdOpL5pR9vmdTG3x2BY+/ijB2ZESKzn5wJw0ywwFBKrHHEpzzEYmMj+CKLaNaljDoaLgHgc="
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 83,
+      "candidatesTokenCount": 86,
+      "totalTokenCount": 387,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 83
+        }
+      ],
+      "toolUsePromptTokenCount": 172,
+      "toolUsePromptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 172
+        }
+      ],
+      "thoughtsTokenCount": 46,
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.8-flash",
+    "responseId": "Sv0Pa93nKObExdIPntjYkAs"
+  }
+}

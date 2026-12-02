@@ -1,0 +1,8 @@
+# The datasets are published with checksums. Stop Git from rewriting line
+# endings, which would change the bytes on checkout.
+* text=auto eol=lf
+*.csv -text
+*.xlsx binary
+*.json text eol=lf
+*.md text eol=lf
+*.py text eol=lf

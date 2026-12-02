@@ -1,0 +1,24 @@
+{
+  "note": "Throwaway probe, not a benchmark question.",
+  "question": "How many units are there in total in the attached file? Run code on the file to check.",
+  "summary": {
+    "model": "gemini-4-hydrogen",
+    "file": "probe.xlsx",
+    "http_status": 400,
+    "elapsed_seconds": 0.2,
+    "attempts": 1,
+    "model_version": null,
+    "code_blocks_executed": 0,
+    "code_outcomes": [],
+    "answer_mentions_12": false,
+    "usage": null,
+    "error": "The mime type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet is not supported for code execution."
+  },
+  "response": {
+    "error": {
+      "code": 400,
+      "message": "The mime type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet is not supported for code execution.",
+      "status": "INVALID_ARGUMENT"
+    }
+  }
+}

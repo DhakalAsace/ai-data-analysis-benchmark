@@ -1,0 +1,127 @@
+{
+  "question_id": "Q3",
+  "question": "By how much did net revenue change from February 2026 to March 2026? Give the change in dollars, to the nearest dollar, and as a percentage of February's net revenue, to one decimal place. Net revenue = quantity x unit_price x (1 - discount_pct/100).",
+  "file": "sales_orders.xlsx",
+  "file_sent_as": {
+    "method": "inline_data",
+    "mime_type": "text/csv",
+    "converted_from_xlsx": true,
+    "xlsx_not_sent_because": "HTTP 400: The mime type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet is not supported for code execution.",
+    "bytes": 998766,
+    "sha256": "e8a7193306bcd2cc4992f41a3f9f4ebd4e33fba37693a6c8b32e060edaaaa4b8",
+    "conversion": "first sheet to CSV with openpyxl; date cells written as YYYY-MM-DD, text cells unchanged; copy saved as _sent_sales_orders.csv"
+  },
+  "label": "Gemini API, gemini-3.8-flash, code execution tool",
+  "model": "gemini-3.8-flash",
+  "chat_turn": 3,
+  "started_at_utc": "2026-12-02T11:25:30Z",
+  "elapsed_seconds": 48.4,
+  "attempts": 1,
+  "http_status": 200,
+  "response": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "executableCode": {
+                "language": "PYTHON",
+                "code": "import pandas as pd\n\ndf = pd.read_csv('input_file_0.csv')\ndf['net_rev'] = df['quantity'] * df['unit_price'] * (1 - df['discount_pct'] / 100.0)\n\n# Check all date formats in the dataset\nprint(df['order_date'].head())\n\n# Look at 2026 dates specifically\n# How are February 2026 dates formatted?\nfeb_2026_dash = df[df['order_date'].str.startswith('2026-02')]\nprint(\"Feb 2026 with dash:\", len(feb_2026_dash))\n\n# Are there any with slashes for Feb?\nfeb_2026_slash = df[df['order_date'].str.contains('/02/2026') | df['order_date'].str.contains('/2/2026')]\nprint(\"Feb 2026 with slash:\", len(feb_2026_slash))\n\n# What about March 2026?\nmar_2026_dash = df[df['order_date'].str.startswith('2026-03')]\nprint(\"Mar 2026 with dash:\", len(mar_2026_dash))\n\nmar_2026_slash = df[df['order_date'].str.contains('/03/2026')]\nprint(\"Mar 2026 with slash:\", len(mar_2026_slash))\n\n# Let's inspect all slash dates\nprint(\"All slash dates count:\", df['order_date'].str.contains('/').sum())\nprint(\"Unique slash dates:\", df[df['order_date'].str.contains('/')]['order_date'].unique())\n",
+                "id": "call_12915559691035037220"
+              },
+              "thoughtSignature": "EtMFCtAFAVjVB3vDkvblHxORwYhFi+Byd/5xhsD2QzeF7gIv3H8U9mnqIONti4Kj+55Dsob36uELoheDYtAKGLpe7+s99yvGnS0uJ3a6A3asuRAikjQGTCm1pbGf+BAQxZDW5640BozpYVnJd8KJcLci1x6vu2pxMYwVldh7iEKkIYpbGLn/lOvZN/qyylpiY+a8W8PvERe8o9ksrBkcX7hvlDIFYNJVo7lC1QvtbunTbEvGSkh53BqZlUiLLNJImwmaHHo07EXqH4mYty58fkM3diUNF0giB6jIVAj4T5UvqRMSH2aiZ65EAVfQ+yFtAJbC5DA7Uykurh371y8UMl/P85v6XWk1rIFdu5HVJWnzT62eCOmSLsd4Ryu828EYlrHZMAaIMo2PPLl+oi2cWh9BO5nPM9nShdctXmtshzD1qhhmr6cfJVTSSCDVo8y78tUf+jRP8bRHgLDuVGbeADcJjx8vtrVE5GyWnjOSSsOSsJ8vY8bzQ29a2lj97TA9B/35RP2NUBCWipJi0WJLttjOOCMiolhM1tt+iuAKM2MD47RYerXfOxx3+/7zn+PDRCghkH+OVqcc9zXfaXqd48+9CCqEzWrrBhk45Q9Q9/BPnKsdkJrUvNjfQ+gr2VaOGkpunjutnljyr0mgsHA8qDY2zqtkQsxtAP5Wujgy2SHxXa1ESofS2m+QVCA7NNbhSjvpYawEdoKIUQEgehGd3LJzOVXvndilKSJKwGVlssEneDYGjPMMqBC3rBPd+VYANQAwx7K1bpgrXNKYtopb7aIJK6WsdKHpJRasDxfT2wx80NQia47cvqP0Z5zDIZ46NVrl/NLA+OP8IBqujALDdCUkI3A6SEMSFUyoOJqBZ42LEDHAC+GP86AqPCY7FpgyTj1trrJ3jBT02u45ddtFCk5b9d2JClJdIE0E/hdQvU+qSw4y84K3hzMhwB617PUY2XKsT1j0"
+            },
+            {
+              "codeExecutionResult": {
+                "outcome": "OUTCOME_OK",
+                "output": "0    2025-01-01\n1    2025-01-01\n2    2025-01-01\n3    2025-01-01\n4    2025-01-01\nName: order_date, dtype: object\nFeb 2026 with dash: 640\nFeb 2026 with slash: 0\nMar 2026 with dash: 0\nMar 2026 with slash: 670\nAll slash dates count: 670\nUnique slash dates: ['01/03/2026' '02/03/2026' '03/03/2026' '04/03/2026' '05/03/2026'\n '06/03/2026' '07/03/2026' '08/03/2026' '09/03/2026' '10/03/2026'\n '11/03/2026' '12/03/2026' '13/03/2026' '14/03/2026' '15/03/2026'\n '16/03/2026' '17/03/2026' '18/03/2026' '19/03/2026' '20/03/2026'\n '21/03/2026' '22/03/2026' '23/03/2026' '24/03/2026' '25/03/2026'\n '26/03/2026' '27/03/2026' '28/03/2026' '29/03/2026' '30/03/2026'\n '31/03/2026']\n",
+                "id": "call_12915559691035037220"
+              }
+            },
+            {
+              "executableCode": {
+                "language": "PYTHON",
+                "code": "# Let's parse all dates properly\ndef parse_date(d_str):\n    if '/' in d_str:\n        return pd.to_datetime(d_str, format='%d/%m/%Y')\n    else:\n        return pd.to_datetime(d_str, format='%Y-%m-%d')\n\ndf['parsed_date'] = df['order_date'].apply(parse_date)\n\n# Check min and max dates\nprint(\"Min date:\", df['parsed_date'].min(), \"Max date:\", df['parsed_date'].max())\n\n# Filter for Feb 2026 and Mar 2026\nfeb_mask = (df['parsed_date'] >= '2026-02-01') & (df['parsed_date'] <= '2026-02-28')\nmar_mask = (df['parsed_date'] >= '2026-03-01') & (df['parsed_date'] <= '2026-03-31')\n\nprint(\"Feb 2026 rows:\", feb_mask.sum())\nprint(\"Mar 2026 rows:\", mar_mask.sum())\n",
+                "id": "call_2201790489557696115"
+              },
+              "thoughtSignature": "Eu4ECusEAVjVB3syqFYwXESp7Svqn0HvpSbqk2nTyqc/Nntv01TEFe318FuYNO4TIcMKxTmEu2P6JNFCPusi494WJeTanAVEi+eJzvZ4FUAgZ1t81o6aHQgSMbZsUAir9C+BouLfyyqHMXeGOgDu+FRFZC/8aA7OdtzGlioxQI6VOgVX4/nUG6QOTIeBryrQtJYdBJfVeYrZ8w+82WwOm5YQNt+z4H0JFPCaQF3Ngy37BPayQcY3zF+ec7If6l1uuSenPsffOFfqMnJDeQ9T5koPINIQihdg5fSM/A+/lbjxo1VQDDmGmrqsSvLsV6AZSuAtHGksDB0I5Z1yYLjW6HtstQfYNnvpQQvkZq4o1YgEpLjs+mmiw3Dt7t1iqhmyKCts8OjYux3zaO5YmOUfy/E7RlgcU3NBHRj1TpyK9ItbSP2utTCkDyKy2EpCXXNZa+52OJqGJQswbITAhnuLIiiX8PwAnghq95s+rtvNSvnFrgOCvlkpGiMRJ80YSkcKHXjbGd12mrgFGLkjd2+36egkdv91zB6WFo3N15BwlNC7NysaQdYOOSKLAZNMJSySw8A+rqcREek1gJqdAKbSk3KHv5rdVsimhH8swNjX5LR+YsHQfDjysHuZgFrI4RWxt73uszcZaVB8JisH6oQKRJChCYU1LD5rlbo/vZu2JJJFR1RF8FGC6v2CA0hIVNeGptquK5dTRiVEqmn7dDZt6aOEESDkFJaowkIepNForYxQ57522UCT1YdO2ajiLrco6Ep/oDgmAYfKF/kDpfrgE1sA6jN9AhQIwdE60Yl9jnK/5lmOMIK5IEa9l4StEzg8PA=="
+            },
+            {
+              "codeExecutionResult": {
+                "outcome": "OUTCOME_OK",
+                "output": "Min date: 2025-01-01 00:00:00 Max date: 2026-06-30 00:00:00\nFeb 2026 rows: 640\nMar 2026 rows: 670\n",
+                "id": "call_2201790489557696115"
+              }
+            },
+            {
+              "executableCode": {
+                "language": "PYTHON",
+                "code": "scenarios = [\n    (\"All rows (raw)\", df, None),\n    (\"Completed only (raw)\", df[df['status'] == 'Completed'], None),\n    (\"All rows (deduplicated)\", df.drop_duplicates(), None),\n    (\"Completed only (deduplicated)\", df.drop_duplicates()[df.drop_duplicates()['status'] == 'Completed'], None),\n    (\"Completed minus Refunded (raw)\", df[df['status'].isin(['Completed', 'Refunded'])], 'net_refunds')\n]\n\nfor label, data, mode in scenarios:\n    d = data.copy()\n    if mode == 'net_refunds':\n        d.loc[d['status'] == 'Refunded', 'net_rev'] *= -1\n    \n    feb_rev = d[(d['parsed_date'] >= '2026-02-01') & (d['parsed_date'] <= '2026-02-28')]['net_rev'].sum()\n    mar_rev = d[(d['parsed_date'] >= '2026-03-01') & (d['parsed_date'] <= '2026-03-31')]['net_rev'].sum()\n    \n    diff = mar_rev - feb_rev\n    pct = (diff / feb_rev) * 100\n    \n    print(f\"=== {label} ===\")\n    print(f\"Feb 2026: ${feb_rev:,.2f} (rounded: ${round(feb_rev):,})\")\n    print(f\"Mar 2026: ${mar_rev:,.2f} (rounded: ${round(mar_rev):,})\")\n    print(f\"Change ($): ${diff:,.2f} (rounded: ${round(diff):,})\")\n    print(f\"Change (%): {pct:.2f}% (rounded: {pct:.1f}%)\\n\")\n",
+                "id": "call_14331642929237328400"
+              },
+              "thoughtSignature": "EvYGCvMGAVjVB3vT07VzSBDV8mxZ9lIX8eUl4bbJCEVoWOaPkSIT/LSq33By+AarFPU0mL3HtZB2tbnn0x+2X+Nj97u+0G337YJQsnnWtJXfasDOi8EyrMlxsy9uASB2O5mTiLdpVI4OriWaRCnqJW3ZO87qwXAX8DXwK07oPNU15jRYGQOkmJeunSjF0jCFSiPrbrGirA74RKL2Dr1XpxFkBSTrNYa3XTlcCQNg5PNta2rOb3BNT4HpN5YkSGQJy/EM+piiERC119y92842OjfPmh36IOtBFf0F7fLyyPQAu3HoK7lxX/5uG2POOpE0DC874/IID4uD5x9XYkjcfUr4DbSLVQqQuYmdsatItncMe0H4ZYgCg+eCoGo7NhGTIRu3ibp3q1+IN3GwFcQ++gPT2aVRPlFv4DFzwYmuiA7a7mA2s37ttm6hL1U3PUQdfPFV6TwkP/fS9Gqf7OM3FNthGf7b8QC872ziuVzQKGfXTSEwKFlnP1C3tPXQ+pWKQi3+IpJPsSd4fmPKNoa8Z7ru8qc7awEMLFY6cLF+HM2y3kieaT7KCK8HQUtrJaUo2wRhBz+OXNa26O233OHm/+M5Mi7EvGG5YWkUad7njevxmfWvFYBzTvDA3v1chLFynS61sc10a0YXhXwAnPdsygMbEGZOLtx/FgQ6QCN1hePF61K1TTSOn4tD9MxgT+4cJAooMh3/+dwuJo3NMz79IeOxsGMJGAZaSr4ZfcZOhZqBG+rNnnR8mFJKN3zwv7r/a2FnS3VSeAMTTLIf/Ee0uVFfIMYlvrCWVWkMC3sJO1R1KTPd/386V/sPn8NtLSpTTtN0x8ugwjWjmdzrFGdCFqsqjVOLEWvICbOYiLQTJLyEWmsWWERSCCqnNFuonWPu83ZSRLYUPzCFnSBG6wKOOQ3CHFVsMeSKdwisud4uakR+v5jZKopZsrMEh0LC+9uBlTsRGdFv8L/jx+Z0JJFoBN8SnNdqXuOWe3UazhfBLtFJSXIiif+mriK6hO38fjz2Fy3hI7NYQ5G9YnYm5rsCd/BrKO+skpIIyYXGHzxFFby1mjbP1vE5h0/wVi2/ei9prrQ553kZLgXLJ6mL5ZkVM8LV279GvrcuMD+3m6ghL3OPQVFRWeshQg6YjmgQ7wnl5HzfmBh9F7/FWxkonPMhWfdBLiPUIe0OGw=="
+            },
+            {
+              "codeExecutionResult": {
+                "outcome": "OUTCOME_OK",
+                "output": "=== All rows (raw) ===\nFeb 2026: $256,652.88 (rounded: $256,653)\nMar 2026: $274,340.14 (rounded: $274,340)\nChange ($): $17,687.26 (rounded: $17,687)\nChange (%): 6.89% (rounded: 6.9%)\n\n=== Completed only (raw) ===\nFeb 2026: $224,407.79 (rounded: $224,408)\nMar 2026: $254,167.64 (rounded: $254,168)\nChange ($): $29,759.85 (rounded: $29,760)\nChange (%): 13.26% (rounded: 13.3%)\n\n=== All rows (deduplicated) ===\nFeb 2026: $256,036.52 (rounded: $256,037)\nMar 2026: $265,022.27 (rounded: $265,022)\nChange ($): $8,985.76 (rounded: $8,986)\nChange (%): 3.51% (rounded: 3.5%)\n\n=== Completed only (deduplicated) ===\nFeb 2026: $224,083.83 (rounded: $224,084)\nMar 2026: $245,096.99 (rounded: $245,097)\nChange ($): $21,013.16 (rounded: $21,013)\nChange (%): 9.38% (rounded: 9.4%)\n\n=== Completed minus Refunded (raw) ===\nFeb 2026: $201,311.67 (rounded: $201,312)\nMar 2026: $240,864.84 (rounded: $240,865)\nChange ($): $39,553.16 (rounded: $39,553)\nChange (%): 19.65% (rounded: 19.6%)\n\n",
+                "id": "call_14331642929237328400"
+              }
+            },
+            {
+              "executableCode": {
+                "language": "PYTHON",
+                "code": "print(\"Duplicates in Feb 2026:\", df[(df['parsed_date'] >= '2026-02-01') & (df['parsed_date'] <= '2026-02-28')].duplicated().sum())\nprint(\"Duplicates in Mar 2026:\", df[(df['parsed_date'] >= '2026-03-01') & (df['parsed_date'] <= '2026-03-31')].duplicated().sum())\n",
+                "id": "call_1669183914410119999"
+              },
+              "thoughtSignature": "EuABCt0BAVjVB3urn4MjltVqexCFXkzvUNeMeWgEFo+CU8jhWfe4WoDada3KoHWBIqy2yFyEgyl0cP8E7wGGeUyKdgVSjiYf01cvWJ/lix59EVopQyBqQYdJwzfhEoKqFltCJUrEgMKxGx3M4mdEacTyjQ5XFLl1bMIKuJQadtRTCdorCZlApsZBreM/rRzNby1TKqLid6wVB0kgrW7Fnz/JUVPeHmLCEwSxM85zXZM//Q5DGpqPoI9ywZiuGpgS90+8uyT8kiZqsUrT2PXvYIXen+X3I1jfDrce04V5Gb1sMk4="
+            },
+            {
+              "codeExecutionResult": {
+                "outcome": "OUTCOME_OK",
+                "output": "Duplicates in Feb 2026: 4\nDuplicates in Mar 2026: 17\n",
+                "id": "call_1669183914410119999"
+              }
+            },
+            {
+              "text": "*(Note: In the dataset, orders in March 2026 are recorded in `DD/MM/YYYY` format, e.g., `01/03/2026`, whereas February 2026 orders are recorded in `YYYY-MM-DD` format, e.g., `2026-02-01`.)*\n\n---\n\n### **1. Standard / Direct Calculation (All Records, As-Is)**\n\n* **February 2026 Net Revenue:** $256,653 ($256,652.88)\n* **March 2026 Net Revenue:** $274,340 ($274,340.14)\n* **Dollar Change:** **+$17,687** (increase of $17,687)\n* **Percentage Change:** **+6.9%**\n\n---\n\n### **2. Alternative Views**\n\n* **Completed Orders Only (Raw Dataset):**\n  * February 2026: $224,408\n  * March 2026: $254,168\n  * **Dollar Change:** **+$29,760**\n  * **Percentage Change:** **+13.3%**\n\n* **Completed Orders Only (Deduplicated):**\n  * February 2026: $224,084\n  * March 2026: $245,097\n  * **Dollar Change:** **+$21,013**\n  * **Percentage Change:** **+9.4%**\n\n* **All Records (Deduplicated):**\n  * February 2026: $256,037\n  * March 2026: $265,022\n  * **Dollar Change:** **+$8,986**\n  * **Percentage Change:** **+3.5%**",
+              "thoughtSignature": "Er8LCrwLAVjVB3ts3tvF4nuN6woQb/sO/K9PIqvsYAzCubH26VBT7ruy7NrNCwLsooFL9aN8qhiwsdmoKMNaDFPrZ85H2B+z+IdnvsJ1p/Fgn15SPY97z7w9em9m1ufUAktKEbtOYVHyL7s28uRF9cKVEqWhvJIGKOql8qEUhyBhO6qKOSJspQxHCIykVx5XEU0ElAVYYSgSBR7MFSfPlRKjkEqb0m9aCMT/ScUz6uXL4xuEKZIjBkkSTNv7uQ//GuD6+Oy6abP9O4LpG2C0r8CWMqTFSWTRENvHoeJaHZPus2ddNOyABhB0c6eJrhJ7eW10pV5ny2hI66wnUOS8w1GfkGQlXj76D9d7BxbEOUF6sCo2oNZRgKY572II8UT9JxZv2+LFbMDQXt3JGGcQrghZxvbgU1OC4G1Xq9mpnaFxoAYp3OuqSt2zfFun2uoXTuBaZffObOmB60TOJXhzbc2FiR2tKbj2vjR11S1OGqDbu1fEkV9L+W1B1SII27FbeL5pby6AtFc0OuMwt2nAw8FxsluZeyXlAeWB1R9jLIWiZM8JokntJUn1/vfKw0p9vjtK6VC4ZeRcmP/D9ADjx2b+qrCBL3PDLkmeR6IgUWBKvg4HvCTnCbNm1By6GwZKPNJlBhBmuvZYIlktSH86hIS/gIULpOgf4x1Nvt6/S80XDrySdEJV14dFzWgxt+KsdQMsQwKj9IRA3qoW6RBrAeJ8A2TK4QrXB8mOlXkDUutjMPh784ASfAg5uU7MMtdDaj6dSYV2QVHnJmMxZt4WAjDIkRuUTwSX9cw0TKB2PTBiUKN5aQjmK/hO8xYgeAbegP7LNLhw8qBvQ1uMZJC3yKesx0yrhLfANVaOPP3qVYB0zCbzBprF7Sjw2XYutD65gbXHunf//INh1WqPkKjVZqbTNjIsIVe8taWBqUzAJ18fsTbuMM5W35+ESOAMYHCFejdOA/agkeB0gLu7y6l4vWzCrf5Z80Xk7+vZvj5wEDGhUzZETCUdEN0oX0+A0AqG57U5Crfn+Q037nVCqZRXxmhyJU2imxK8TNWTSn17Jfa86sG0c0jGxOc7RqqlrluxhTcSScutnTOBtUcxJHDZ7JUSWonm4B5nEooVwqOn1jlo9Kf3f7Id3Wu+w51ep6saCLnU5TFShJnQZWYToC/f5Tg1Gaj8wP3vo65VHMlRewcEhVL4Pj4WFzaESqjIRV4P1dTm4WRNwtv+/kv2RrP3awln7BfYr5Z6cb71FMOI88IXPYyuRBr2WykgFw7O7UvZsq/4S3ifGVDN7e4NDSMplvV3Bs3twf52OWlPSgStX6Y28ynp5BqH3uSIYobzoFbkkRkQcrsKxfS1yZaOvPUY6uImfgKfvPNXgcS+Tsagt+5ahxX/+r/SCsZAHhaamtgmZSV+2lVrEMng09Ve48CRg1V+dqPNtspFn3NIHBYyb5iPCcZ+Hr4gFkqEutlH6X3a/Rcaxz0+ZfKEmPuPDWYFSUARQtdkixPtSsgjZRf5X8PAMujQ7nSgrJkrv58i1QPrdiK64LGA5nqq9iyO1OkXujJQel+RM5u6FMi7QwEdGmR7BnQda9vpJT2fqv/6nYUkRhCX6kAwtssJxWl5TftQIfYlHqcdx1PBANthKpl8ACtbSymbXlsY8Wo6VL7mkates4bDXE2pmAaJYmDDGSWCHJGaHMlfBcqoWthMII9tA2hj1GXJdY1h42fMhsr/3vPhzrW5KMA2HDbwN3MIp+Sygyso4NOe03O5jIyVmdXPichTzG0y+B7k0WdOvQtJLgTgGyGeNrQLz8YYe2+IoBwSKpVP82+Ty5yb0hNra6FjSZ2k6EbZDxm+WccgOghRJsI4KzOtuUDJq//YFWQf/03oWh2OFdIiYF/gX17YxVsKWnUGvfyfCJFLNr65N4TWcEliGUQiLzICB9a271GZ+bRYySG85TSLFVuQnD0/1YieWbvP+w=="
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 674092,
+      "candidatesTokenCount": 1744,
+      "totalTokenCount": 3433176,
+      "cachedContentTokenCount": 3418204,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 674092
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 3418204
+        }
+      ],
+      "toolUsePromptTokenCount": 2756110,
+      "toolUsePromptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 2756110
+        }
+      ],
+      "thoughtsTokenCount": 1230,
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.8-flash",
+    "responseId": "KwAQa8LwAYW-xdIP1ZHQgA4"
+  }
+}

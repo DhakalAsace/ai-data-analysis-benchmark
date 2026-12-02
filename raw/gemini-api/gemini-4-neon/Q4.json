@@ -1,0 +1,161 @@
+{
+  "question_id": "Q4",
+  "question": "What is the overall Net Promoter Score (NPS), and what is the NPS for each plan (Free, Pro, Team)? Give each to one decimal place.",
+  "file": "nps_survey.csv",
+  "file_sent_as": {
+    "method": "inline_data",
+    "mime_type": "text/csv",
+    "converted_from_xlsx": false,
+    "bytes": 134743,
+    "sha256": "9902ca6ca6183b4aeb776d01d1a5762f107e5195a0ae774a6d3bbceab42b8edf"
+  },
+  "label": "Gemini API, gemini-4-neon, code execution tool",
+  "model": "gemini-4-neon",
+  "chat_turn": 1,
+  "started_at_utc": "2026-12-02T11:28:07Z",
+  "elapsed_seconds": 59.7,
+  "attempts": 1,
+  "http_status": 200,
+  "response": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "executableCode": {
+                "language": "PYTHON",
+                "code": "import pandas as pd\nimport numpy as np\n\ndf = pd.read_csv('input_file_0.csv')\nprint(df.info())\nprint(\"\\nShape:\", df.shape)\nprint(\"\\nUnique response_id:\", df['response_id'].nunique())\nprint(\"\\nDuplicate rows:\", df.duplicated().sum())\nprint(\"\\nDuplicate response_id:\", df['response_id'].duplicated().sum())\nprint(\"\\nMissing values:\\n\", df.isnull().sum())\nprint(\"\\nPlan value counts (including NaN):\\n\", df['plan'].value_counts(dropna=False))\nprint(\"\\nnps_score value counts (including NaN):\\n\", df['nps_score'].value_counts(dropna=False).sort_index())\nprint(\"\\nsatisfaction value counts (including NaN):\\n\", df['satisfaction'].value_counts(dropna=False).sort_index())\nprint(\"\\ncomment_theme value counts:\\n\", df['comment_theme'].value_counts(dropna=False))\nprint(\"\\ntenure_months describe:\\n\", df['tenure_months'].describe())\n",
+                "id": "call_4597545866414086703"
+              },
+              "thoughtSignature": "EtIDCs8DAVjVB3tx0vbKTo018L6pnjNQLuHS6rrL5EqnxnlT3dGAzuz0FoWE4MYbJnLyn5PVUCkixzSVMszNiPO9cnGkUf6XREqM3Q7ptZesX817+A1ChPkn0IEX/IgdFOn9irJ/T2C4HuwDyaZbr/wrfFB7neClNoYcJ3lvSCQer6eoIa/tkxV8Fq9RuY2ipkEYeuYRrlxjN7lt9AYB+xRMGDZSCeUm6mmQ/pVPXqlFAidnJ/74b2gM5P/qmVxPW51g0ZPyT2NTbxAw+s0hnFKPlT+tXgeOnSorUQUqgTPlubzJx68qrJ1dYauOeVxiMfISDzabUGVuFESkU+wXss/q+wQoA0bH/YxyGZI06RxwE9fvkw836Dj5rqYHrp43cn0c3MABewkX7euvoBVXLBl1fkpPM76sfIRf4IZ3RL7HO4QRp7S0LY4C2GIiQvNlC5kiXpc/hzEvSbLNS6422NkP0QzR81/hrqDvAC+sAK5ZJmnApesWq9YNzt73I8485qCBs0QmkLobTExuyBlOqU1mfKF0m5vYLyIu6bfcMThcq/0dg41RE3N/ztRlxKQQbyfa5CoAU2hjunczhfq0hEHK3s5X6naHjZY9SPb12OS58xQcXw=="
+            },
+            {
+              "codeExecutionResult": {
+                "outcome": "OUTCOME_OK",
+                "output": "<class 'pandas.core.frame.DataFrame'>\nRangeIndex: 2500 entries, 0 to 2499\nData columns (total 8 columns):\n #   Column         Non-Null Count  Dtype  \n---  ------         --------------  -----  \n 0   response_id    2500 non-null   object \n 1   submitted_at   2500 non-null   object \n 2   plan           2500 non-null   object \n 3   country        2500 non-null   object \n 4   nps_score      2397 non-null   float64\n 5   satisfaction   2500 non-null   int64  \n 6   comment_theme  2500 non-null   object \n 7   tenure_months  2500 non-null   int64  \ndtypes: float64(1), int64(2), object(5)\nmemory usage: 156.4+ KB\nNone\n\nShape: (2500, 8)\n\nUnique response_id: 2500\n\nDuplicate rows: 0\n\nDuplicate response_id: 0\n\nMissing values:\n response_id        0\nsubmitted_at       0\nplan               0\ncountry            0\nnps_score        103\nsatisfaction       0\ncomment_theme      0\ntenure_months      0\ndtype: int64\n\nPlan value counts (including NaN):\n plan\nFree    1240\nPro      830\nTeam     430\nName: count, dtype: int64\n\nnps_score value counts (including NaN):\n nps_score\n0.0      21\n1.0      17\n2.0      33\n3.0      50\n4.0      72\n5.0     137\n6.0     219\n7.0     365\n8.0     445\n9.0     571\n10.0    467\nNaN     103\nName: count, dtype: int64\n\nsatisfaction value counts (including NaN):\n satisfaction\n-1       1\n 0       2\n 1      51\n 2     173\n 3     485\n 4     881\n 5     903\n 6       1\n 7       1\n 11      1\n 55      1\nName: count, dtype: int64\n\ncomment_theme value counts:\n comment_theme\nMissing feature    791\nSupport            478\nPricing            475\nOnboarding         409\nReliability        347\nName: count, dtype: int64\n\ntenure_months describe:\n count    2500.000000\nmean       13.206800\nstd        13.865213\nmin         0.000000\n25%         3.000000\n50%         9.000000\n75%        19.000000\nmax        72.000000\nName: tenure_months, dtype: float64\n",
+                "id": "call_4597545866414086703"
+              }
+            },
+            {
+              "executableCode": {
+                "language": "PYTHON",
+                "code": "print(\"Rows with unusual satisfaction (<1 or >5):\")\nprint(df[(df['satisfaction'] < 1) | (df['satisfaction'] > 5)])\n\nprint(\"\\nCountries:\", df['country'].value_counts(dropna=False))\nprint(\"\\nDate range:\", df['submitted_at'].min(), \"to\", df['submitted_at'].max())\n\n# Check if any nps_score is missing among unusual satisfaction rows\nprint(\"\\nMissing nps_score by plan:\")\nprint(df[df['nps_score'].isna()]['plan'].value_counts())\n",
+                "id": "call_2459525787570610384"
+              },
+              "thoughtSignature": "EogFCoUFAVjVB3udh9rCHlF+3KR716ePLBf8GU5+KP3Y7lgNyJSxEyDdGCkDlpSCZppSIG5dSMdOTpKRxUqrJkgUNWYt6sf2Nzp7AtBKp71u9+ikUbG5T4wBwA3HzgOJbtYlO0gzq8+B+csrQ2kUBaL0OYLXYZ0wOvCb1UMDpSFmLAECLUHVlthCXhSzPuSfIKUdGxdGMgIs9MFdT7bco0OikN5kNRAeJpp3S7lyeMTkjJo6Ws4/bgV8NjvzreeeNleQ4KIGPJGMyZTQxutOpNHH58DzXqTk2glCT9+C88FgfVEcYAPMBG1985jOOq3uqZRCAA4G2lLPiXEJmYrqqBNxOlmXD7BgLRFjU+h9wRSlSg3qrPnStdo48v88uej0FJmGffzMfuvB2zBzz1TMQc0WLHJNniAIEFrT52G5CeGlapZCHlgoZ2UW9IhO0K9KshRwngWF2iytWGu4dgbs60d05dHrDHY3ZHggxQ03JabzIwBsELjYhol3ewKRkIA+nFYavP4/6uCd1L4920Pz18oDzZa1vc5SNTZoKHs8HTibJMJeuWwcLEUZCTyrCdJJRwiEsooAgzaS2Ub5LJC8chFi1K2NaOW5w8kmvRBHqXYeNTPn/oMDANUlI1sg8ET+gWxXZCd+6tpIZyiFqGxIjIqVVegfAoRN4zAbdmlInUR1Dlq6fGz+3209JTb+89oj6Elr1l4nAc+OK8CudqBzD2qk1G1ZRe2akFes1eVMg+5PcjG0swlREqjyU9mqDQT4SH6whNdGHezP7ccAnkqBkxBGsUDtlhDyibrO9KmrP+Olx8MAQEeXQeiEKwJ4Pv7SOK1ZYUfVWwcuObPZG3KKc8nniKXdEuCCkoMN"
+            },
+            {
+              "codeExecutionResult": {
+                "outcome": "OUTCOME_OK",
+                "output": "Rows with unusual satisfaction (<1 or >5):\n     response_id         submitted_at  ...    comment_theme tenure_months\n6        R-00007  2026-03-02 03:08:17  ...      Reliability             2\n27       R-00028  2026-03-02 16:30:02  ...  Missing feature             5\n131      R-00132  2026-03-06 04:58:28  ...      Reliability            26\n1053     R-01054  2026-04-07 00:03:09  ...      Reliability            19\n1909     R-01910  2026-05-05 12:15:14  ...          Pricing             8\n1936     R-01937  2026-05-06 09:21:34  ...       Onboarding            15\n2289     R-02290  2026-05-18 07:09:01  ...          Pricing            11\n\n[7 rows x 8 columns]\n\nCountries: country\nUS    851\nGB    275\nIN    225\nCA    191\nDE    189\nBR    143\nFR    142\nAU    121\nNL    106\nES     99\nMX     85\nJP     73\nName: count, dtype: int64\n\nDate range: 2026-03-02 00:05:59 to 2026-05-24 23:55:25\n\nMissing nps_score by plan:\nplan\nFree    62\nPro     29\nTeam    12\nName: count, dtype: int64\n",
+                "id": "call_2459525787570610384"
+              }
+            },
+            {
+              "executableCode": {
+                "language": "PYTHON",
+                "code": "pd.set_option('display.max_columns', None)\npd.set_option('display.width', 1000)\n\nprint(\"Rows with unusual satisfaction (<1 or >5):\")\nprint(df[(df['satisfaction'] < 1) | (df['satisfaction'] > 5)])\n\ndef calc_nps(sub):\n    valid = sub['nps_score'].dropna()\n    n = len(valid)\n    promoters = (valid >= 9).sum()\n    passives = ((valid >= 7) & (valid <= 8)).sum()\n    detractors = (valid <= 6).sum()\n    nps = (promoters - detractors) / n * 100\n    return pd.Series({\n        'n_total': len(sub),\n        'n_valid_nps': n,\n        'promoters': promoters,\n        'passives': passives,\n        'detractors': detractors,\n        'pct_promoters': promoters / n * 100,\n        'pct_detractors': detractors / n * 100,\n        'NPS': nps\n    })\n\nprint(\"\\n--- Standard NPS (dropping NaN nps_score, keeping all valid nps_score) ---\")\nprint(\"Overall:\")\nprint(calc_nps(df))\nprint(\"\\nBy plan:\")\nprint(df.groupby('plan').apply(calc_nps))\n\ndf_clean_sat = df[(df['satisfaction'] >= 1) & (df['satisfaction'] <= 5)]\nprint(\"\\n--- If also dropping invalid satisfaction (1..5 only) ---\")\nprint(\"Overall:\")\nprint(calc_nps(df_clean_sat))\nprint(\"\\nBy plan:\")\nprint(df_clean_sat.groupby('plan').apply(calc_nps))\n",
+                "id": "call_2873781648364991314"
+              },
+              "thoughtSignature": "EqEECp4EAVjVB3t+4wgcz/3aqAhRi2pGRv+o2pW76Qgl5GuS4VCUACnl7Pgoced9HRMCJzHEv0phWhhh1KMG89Dr8bCeWvcgxTRtZFN4v8SZcJG4YB5+JYNlm/Vs5chU6gVjaV9tx15q/dfnBLTuaWxX9vV1hQUwJ2QLsEyO/s7oF1Z6AP0pVVvy+gYhkRc/QAvs048YYn6yvTGD+35aylThIzcYhSuw2hfSTcj7PKoebg2LTu2mqGn/IbymitV+6DBn0cCfiFQ/cqj7nr5KiTqqZGPDQeKakUcZ0mTj50/dM/MPBKx0/OhOM7o30FqR6+a8xZCMcp7DQDrE5B0ns6+6mABIGCqicqn0Zdux1JA5r+PUoYB4EhljtwB2DE7eM0n6Nzc3lsBvqahtGVmmaFgF5Uz/bOcEZBRK9zx59ld1iYBxFJ1ASd55HQQXdS/Sk40RR7rgUDPXerAt7LhMb9+g+sdooOJ4F28W2LLe/8qknK+9Ru3U7iTmwSwo9uoMp6v/urYl5pRhF9yNOlRClEUeUbbg5id1Rv/0rKJMNC9SDX0tIlRMg07HABhDiggSO09EbxhCC8dvy3qmjr9xFVaxghB+5pKwcUhtXzzD31ZkhjMxmGzMKg8kql/qzOOmIkf7K0XAAOYWOmZNbuDSQE5E7NAr2MT9uLFhfTLOO9uY6l/r+Zva5i5cRUbzMcQDqJhxjKdXPxI/BQPvaKoJUwkvY9A="
+            },
+            {
+              "codeExecutionResult": {
+                "outcome": "OUTCOME_OK",
+                "output": "Rows with unusual satisfaction (<1 or >5):\n     response_id         submitted_at  plan country  nps_score  satisfaction    comment_theme  tenure_months\n6        R-00007  2026-03-02 03:08:17  Free      US        3.0            11      Reliability              2\n27       R-00028  2026-03-02 16:30:02  Free      US       10.0             6  Missing feature              5\n131      R-00132  2026-03-06 04:58:28   Pro      US        8.0             0      Reliability             26\n1053     R-01054  2026-04-07 00:03:09   Pro      US        8.0            -1      Reliability             19\n1909     R-01910  2026-05-05 12:15:14  Free      US        9.0             0          Pricing              8\n1936     R-01937  2026-05-06 09:21:34   Pro      US       10.0            55       Onboarding             15\n2289     R-02290  2026-05-18 07:09:01  Free      US        8.0             7          Pricing             11\n\n--- Standard NPS (dropping NaN nps_score, keeping all valid nps_score) ---\nOverall:\nn_total           2500.000000\nn_valid_nps       2397.000000\npromoters         1038.000000\npassives           810.000000\ndetractors         549.000000\npct_promoters       43.304130\npct_detractors      22.903630\nNPS                 20.400501\ndtype: float64\n\nBy plan:\n      n_total  n_valid_nps  promoters  passives  detractors  pct_promoters  pct_detractors        NPS\nplan                                                                                                 \nFree   1240.0       1178.0      424.0     424.0       330.0      35.993209       28.013582   7.979626\nPro     830.0        801.0      376.0     264.0       161.0      46.941323       20.099875  26.841448\nTeam    430.0        418.0      238.0     122.0        58.0      56.937799       13.875598  43.062201\n\n--- If also dropping invalid satisfaction (1..5 only) ---\nOverall:\nn_total           2493.000000\nn_valid_nps       2390.000000\npromoters         1035.000000\npassives           807.000000\ndetractors         548.000000\npct_promoters       43.305439\npct_detractors      22.928870\nNPS                 20.376569\ndtype: float64\n\nBy plan:\n      n_total  n_valid_nps  promoters  passives  detractors  pct_promoters  pct_detractors        NPS\nplan                                                                                                 \nFree   1236.0       1174.0      422.0     423.0       329.0      35.945486       28.023850   7.921635\nPro     827.0        798.0      375.0     262.0       161.0      46.992481       20.175439  26.817043\nTeam    430.0        418.0      238.0     122.0        58.0      56.937799       13.875598  43.062201\n",
+                "id": "call_2873781648364991314"
+              }
+            },
+            {
+              "executableCode": {
+                "language": "PYTHON",
+                "code": "# Check submitted_at parsing and order\ndt = pd.to_datetime(df['submitted_at'])\nprint(\"Any NaT in submitted_at:\", dt.isna().sum())\nprint(\"Is monotonic increasing:\", dt.is_monotonic_increasing)\n\n# Check response_id formatting\nprint(\"response_id pattern mismatches:\", (~df['response_id'].str.match(r'^R-\\d{5}$')).sum())\n\n# Check whitespace in string columns\nfor col in ['response_id', 'plan', 'country', 'comment_theme']:\n    has_ws = (df[col] != df[col].str.strip()).sum()\n    print(f\"Whitespace issues in {col}: {has_ws}\")\n\n# Check correlation between nps_score and satisfaction (for valid satisfaction)\nvalid_both = df[df['nps_score'].notna() & df['satisfaction'].between(1, 5)]\nprint(\"\\nCross-tab of nps_score vs satisfaction (1-5):\")\nprint(pd.crosstab(valid_both['nps_score'], valid_both['satisfaction']))\n\n# Check the 7 rows again: notice ALL 7 are US!\nprint(\"\\nCheck the 7 unusual satisfaction rows:\")\nprint(df[~df['satisfaction'].between(1, 5)][['response_id', 'plan', 'country', 'nps_score', 'satisfaction']])\n",
+                "id": "call_18054409977665603250"
+              },
+              "thoughtSignature": "EsEGCr4GAVjVB3vXq+XqsX9McbftirS55KL0F5gJTJr98O74nfxnUBdsNow3mzfQqFwfOzpCO5/o94+ID/yElxmnSyG0GxAmMrZHmEyCbsd+TH7BHXmBvu3Epi1/HM48sA/E3smPo6pDvcxNRlJBMEWLun1T/LzvnrQD0cLjqfTX4z1AhQSGsRhbnk0E6OC5ogaxlOxTPBJg7AfG7VN42qx4FNJSEp/Ztkkbv9RgcGrm/t8njQS4yoEgEw+hg9eg02isEAfjvTSKsJjCYuZCtCsAdK3amGz+4fY+mtMKtx9Y+oCczS61cNgb6TCpMSPtCALpK6mguWoyDMxA/+II8kFZ6DcL6TAnnBdaINdMX5SqYVClwWe9PNF9H/aIDk5mZDz5N6NSG6GCvbLl0itBT0vXoZgWesGQeuEsnZr2tYPJGCwgGs7Sy6gYCuvMPeDzTft/RmYXFb5uGvb/EV3KLfyZUZ9ZUMXHuAsJqf0qCd9Xu8/9gT7ZfN1j9DHAOfkR+DhSE2AI0WMNippfeAuqIq3OAg5BqP/2VNeUkDteUfUaVLDirELaJ5iX4eR1Awwg72Oqi1neyBIOcgvLs435DBpVP9Xgro/Dim7eY7WLHtWH5SbfZ+EbXdFPbPGWpmXHjrNpDERzTkBlWruCpIVV4b10r3MAx6mElhLgirJUYRjN0+GXJiPRHdybZ9vvcz2Ihl9ONm6L4TRX1O5QrbUrP1zVkd9Lj7TlRxFcq/pjNwuADv8TnsRgx+E6tcodry2uESImRzTAdLojQKzFLP06HhdUM6kRdq2Z5KCccih54MspbXy6AKH5kW2HO99QiHZKf2d8oq+ZU/3m5NBdGLRotXxY9Ok2ZmT1ywJIclwV86yhqCITeksOgS+L+89gG+dqfeOX5NL9t10tQTU5Xh8+6BWsPpZQ85EmQ1F1Jhzr2LOd+bSmnGSnQWX5c7IqMy/ZbWs+0oZh/gRhcbp0ONT4D/ZNV0tvk1izkBMEQB8Wl2zB4bgYWEv7ua/K3fD6Zz+ZW7SEtkqhbCIz6k70HV160v6zC9VhILhvnU1HFmhyz6Oqz/4GqexwPyClyeU7JuWIrWx1s0ckjOrWmWVvnyUibr2PZIc="
+            },
+            {
+              "codeExecutionResult": {
+                "outcome": "OUTCOME_OK",
+                "output": "Any NaT in submitted_at: 0\nIs monotonic increasing: True\nresponse_id pattern mismatches: 0\nWhitespace issues in response_id: 0\nWhitespace issues in plan: 0\nWhitespace issues in country: 0\nWhitespace issues in comment_theme: 0\n\nCross-tab of nps_score vs satisfaction (1-5):\nsatisfaction   1   2    3    4    5\nnps_score                          \n0.0           16   5    0    0    0\n1.0            8   8    1    0    0\n2.0           11  12    8    2    0\n3.0            5  32    8    4    0\n4.0            1  32   34    5    0\n5.0            2  24   82   28    1\n6.0            1  22  108   75   13\n7.0            0  18  111  186   50\n8.0            0   6   59  220  157\n9.0            0   0   36  230  304\n10.0           0   0    6  101  358\n\nCheck the 7 unusual satisfaction rows:\n     response_id  plan country  nps_score  satisfaction\n6        R-00007  Free      US        3.0            11\n27       R-00028  Free      US       10.0             6\n131      R-00132   Pro      US        8.0             0\n1053     R-01054   Pro      US        8.0            -1\n1909     R-01910  Free      US        9.0             0\n1936     R-01937   Pro      US       10.0            55\n2289     R-02290  Free      US        8.0             7\n",
+                "id": "call_18054409977665603250"
+              }
+            },
+            {
+              "executableCode": {
+                "language": "PYTHON",
+                "code": "miss = df[df['nps_score'].isna()]\nprint(\"Missing nps_score count:\", len(miss))\nprint(\"Missing nps_score satisfaction dist:\\n\", miss['satisfaction'].value_counts().sort_index())\nprint(\"Missing nps_score rate by plan:\\n\", df.groupby('plan')['nps_score'].apply(lambda s: s.isna().mean()))\nprint(\"Missing nps_score rate by satisfaction:\\n\", df.groupby('satisfaction')['nps_score'].apply(lambda s: s.isna().mean()))\n",
+                "id": "call_501943857611805781"
+              },
+              "thoughtSignature": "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"
+            },
+            {
+              "codeExecutionResult": {
+                "outcome": "OUTCOME_OK",
+                "output": "Missing nps_score count: 103\nMissing nps_score satisfaction dist:\n satisfaction\n1     7\n2    14\n3    32\n4    30\n5    20\nName: count, dtype: int64\nMissing nps_score rate by plan:\n plan\nFree    0.050000\nPro     0.034940\nTeam    0.027907\nName: nps_score, dtype: float64\nMissing nps_score rate by satisfaction:\n satisfaction\n-1     0.000000\n 0     0.000000\n 1     0.137255\n 2     0.080925\n 3     0.065979\n 4     0.034052\n 5     0.022148\n 6     0.000000\n 7     0.000000\n 11    0.000000\n 55    0.000000\nName: nps_score, dtype: float64\n",
+                "id": "call_501943857611805781"
+              }
+            },
+            {
+              "executableCode": {
+                "language": "PYTHON",
+                "code": "valid = df[df['nps_score'].notna()].copy()\n\ndef exact_nps(sub, name):\n    n = len(sub)\n    p = (sub['nps_score'] >= 9).sum()\n    pas = ((sub['nps_score'] >= 7) & (sub['nps_score'] <= 8)).sum()\n    d = (sub['nps_score'] <= 6).sum()\n    assert p + pas + d == n\n    pct_p = p / n * 100\n    pct_d = d / n * 100\n    nps = (p - d) / n * 100\n    print(f\"{name:8s}: n={n:4d} (missing={len(df[df['plan']==name]) - n if name!='Overall' else len(df)-n:3d}), \"\n          f\"Promoters={p:4d} ({pct_p:.4f}%), Passives={pas:3d}, Detractors={d:3d} ({pct_d:.4f}%), \"\n          f\"NPS={nps:.6f} -> {nps:.1f}\")\n\nexact_nps(valid, 'Overall')\nfor plan in ['Free', 'Pro', 'Team']:\n    exact_nps(valid[valid['plan'] == plan], plan)\n",
+                "id": "call_9921350021284097244"
+              },
+              "thoughtSignature": "EoYHCoMHAVjVB3vlSpvJT/vKnpyhEPqTf2tJ3cfziUFvlbDa5yo0iJaUBBkCHXhFJ13G6R6pTpam//6ggfztGkx9wX9rBcciAwM0pX6v4l7w8I+RnaaUw/Mv86LBKa2iIZ2G1Wfs2dM3iCbMjUK0zMn8jkiq+Acmtx/kaO19kk11y0cQk0V9rxfDUjoBMh7Pm7Puw4PdTTbiYf7XxzHXg4gq79Fh+z/wIaAsR+WIR2070EtcsY9PwRdqVzjZLbOhUDdbaTuB8MYXQ5h1ww4kyYcvDmdK47X1xjI99ByN7S7V5j6IwAxwBoNQTNwfS0dfCMewVsKDCN2spn859opYKIasAKNd4y6veb82kpM9y1mVKU+JRai7rY61Txm3fOWfzg6mv8/ITOf4wA3HNoQegdm17dgKwdhXeOTmxPFGsfyHWLanfPAiwOluYR2dVsW5yL1u3Aa+54aOI0TQdampCJ6oiGoAy+kRCPaXBTXjq4aMZW/GnyPXWtrV9saCeiM4Di6VEaUDgx38ZbhjKHg17IAiATTkZT0Zbuw8cTLhUOiFvRNLxQI3lyK33zQj0CCseQH8DAD58LZYyDnjetCaNZ0ueAAYimtw1tYqjwI9k3P86vgYG3n74uOi8P0jaYjw1tu7G5aHfDFbIbgf0VJEs3nIyzhO7QGXq3DkMOwOCNzup992iUgjPNnhEl/w/PsSCo5xvcwxDzkRxrjcw7ZxiH/Ul/1MrrFZJFnsEPgTO61P5MtQDn00qukmQJEJnusV/v2oo0OjyT6+l7x6roNyXo3K03JTNfW0W7bDx+b+C2a8gF+8SWMkbcVbknFR5hiLohBy4+1C8FEFYMVG/PVcRMamRyyJgezxKrQ7DzS7xIJe5rt6psqnFZyYhAL1UModrKNwlEfej6hyy2tctBfjIK2ODfW76dJMrnwd3Y2FVBi58GjW7wEkghaFigPwQfvd3qoQuCRb6lVbxMH5WxX+0RW8p8+qSgJ+ClBB/QUrFCB1DxNBM2N/9Eugslbsx5M1iP+YmjEyDikaFWMJhGro94eI56LBktO4S5ATSMPNiu92shX+N6X9u2VzPKevpdmksGDAsYMJPe8eEVtiXSVQJ3Rjiy7e41fq8WH47l8TkbZVhLb+cftzRo+ioYNSHyAY/sGJi6pFtiH17oUQgQ+GnuA3S+ujWBl8IUtdr5XGG4g0/4cxGyLAnQc="
+            },
+            {
+              "codeExecutionResult": {
+                "outcome": "OUTCOME_OK",
+                "output": "Overall : n=2397 (missing=103), Promoters=1038 (43.3041%), Passives=810, Detractors=549 (22.9036%), NPS=20.400501 -> 20.4\nFree    : n=1178 (missing= 62), Promoters= 424 (35.9932%), Passives=424, Detractors=330 (28.0136%), NPS=7.979626 -> 8.0\nPro     : n= 801 (missing= 29), Promoters= 376 (46.9413%), Passives=264, Detractors=161 (20.0999%), NPS=26.841448 -> 26.8\nTeam    : n= 418 (missing= 12), Promoters= 238 (56.9378%), Passives=122, Detractors= 58 (13.8756%), NPS=43.062201 -> 43.1\n",
+                "id": "call_9921350021284097244"
+              }
+            },
+            {
+              "text": "Using the standard Net Promoter Score definition — $\\text{NPS} = (\\%\\text{ Promoters [9–10]}) - (\\%\\text{ Detractors [0–6]})$ — calculated over all **2,397** responses with a valid `nps_score` (excluding the 103 rows with missing `nps_score`):\n\n* **Overall NPS:** **20.4**\n* **Free NPS:** **8.0**\n* **Pro NPS:** **26.8**\n* **Team NPS:** **43.1**\n\n### Detailed Breakdown\n\n| Segment | Valid Responses ($n$) | Missing `nps_score` | Promoters (9–10) | Passives (7–8) | Detractors (0–6) | % Promoters | % Detractors | **NPS** |\n| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |\n| **Overall** | 2,397 | 103 | 1,038 | 810 | 549 | 43.30% | 22.90% | **20.4** |\n| **Free** | 1,178 | 62 | 424 | 424 | 330 | 35.99% | 28.01% | **8.0** |\n| **Pro** | 801 | 29 | 376 | 264 | 161 | 46.94% | 20.10% | **26.8** |\n| **Team** | 418 | 12 | 238 | 122 | 58 | 56.94% | 13.88% | **43.1** |\n\n*(Note: All 2,397 non-null `nps_score` values are valid integers in the 0–10 range and are retained in the calculation; 7 rows contain out-of-range values in the separate `satisfaction` column, which do not affect `nps_score` validity.)*",
+              "thoughtSignature": "EpcGCpQGAVjVB3sDtpQursTPKQ4MmP8jbk8IA321a33vgtUIR6foPegRiSICV3syGtmfQfNlwVacELKOo/SvF0Kir+zsXwOFXlksOkdGPnkAMm817Ij1JTi8uXrWwa/h7nAZRNzUv+PEzfSzrno4u6uABy6UmT3AXauWos5Z+wV8MtaPUDcD7VfRF4G21kRMqh++Tmicpy5UO/6XnW3jCT1RFpmc7eoqft2k6jklM6zBNlV8lS+uZAXPp8isPqhgUVUuQY02ELNpox0g43x+8FSBaq9b2bh2zP4BhvepC/zN57mh726//4OAT0QyPFcaWq6hoBx9vXsp6nc2lGT+wyG3iWIhYbyq6KR0J5Dv0jlFoiIiuVt+0fPzBtmIKbgCotAwPLUkbf1nWeWDHboM64HHpu96JVQQnoKgzWPoQSe6haH1y0cIcZsLbgwCJbDjOU/TGUdiF/K6IezHIL3MbuuQHQHt1t2rN8oyhndP5Om9emPSlY3ff7Hfv2gGmip1xNTuvVf0DTkA7l5jQGrMHVCc4o8z+S9GCxdFEGHf96HkdHwtzxAmGUbkm9NCBmOwXbFrlFzE8PVXMuobDRYuJafTD7FdihDTSKTvhv04GEQOzCjyJoR6ae27FztfYJhFrWvql7GqSVilPNjZ20yZ+5YK2JYm4pIfjNjxm5704iGAlCfgwPNURTSyL+/s72IatjaDa3qjCGwPL4moHwIgfVy/4E6cWLfvH32nvbVKGGRsQZYDqEUrkQsbTUbZD/nnqpRjmBl5lMngtC15db4twlndp5xd2lHjg7j+Y0rHzU8tUTwvxEt4cDK9lBPMCtEtp0/ZdmMaIABocQsCJyZIdWlrwyVAJ73dxynsQWgodLrtucs9a5ZR/aLrn2lmPo50DGuw+fazmk+JX3+qRNkUGRt3kHTdugbgwwMh5g08dn69TyCIk850KJlZa14uRXRlBqK0JctwnWOrQNXY/TQuOnRKNtZ6r9lP64Wgq/NFsWa7JZO8Zu95XQCndDWnAjhTR/RuvCqjOKgtHsnVkhWNzCT9MfJURwGpz/Y="
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 102521,
+      "candidatesTokenCount": 2100,
+      "totalTokenCount": 744034,
+      "cachedContentTokenCount": 621728,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 102521
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 621728
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 2100
+        }
+      ],
+      "toolUsePromptTokenCount": 637988,
+      "toolUsePromptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 637988
+        }
+      ],
+      "thoughtsTokenCount": 1425,
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-4-neon",
+    "responseId": "xwAQa-LsOa2GytMPu7WDuQY"
+  }
+}

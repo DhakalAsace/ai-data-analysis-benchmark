@@ -1,0 +1,1113 @@
+{
+  "benchmark": "ai-data-analysis-benchmark",
+  "key_version": 1,
+  "comparison": "number: |stated - value| <= tolerance; label: same text ignoring case; ranked_list: same pages in the same order (scheme, host and trailing slash ignored). Every part of an answer must match for a pass. Where a question lists also_accepted answers, matching any one of them in full counts the same as matching the answer.",
+  "datasets": {
+    "sales_orders.xlsx": {
+      "sha256": "6de8dcc58c4ceadc0bfdbac5fcc0f48aa0528c0686cf090a69beac7176ee973b"
+    },
+    "nps_survey.csv": {
+      "sha256": "9902ca6ca6183b4aeb776d01d1a5762f107e5195a0ae774a6d3bbceab42b8edf"
+    },
+    "search_console_export.csv": {
+      "sha256": "c4ecb746920270d5250d9d4a48ca467b4d793ec90d60d4797fc1c3c59cb0da47"
+    }
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "file": "sales_orders.xlsx",
+      "question": "What was our net revenue for each region in Q4 2025 (1 October to 31 December 2025)? Net revenue = quantity x unit_price x (1 - discount_pct/100). Give one total per region, to the nearest dollar.",
+      "parts": {
+        "Midwest": {
+          "type": "number",
+          "unit": "USD",
+          "tolerance": 5.0
+        },
+        "Northeast": {
+          "type": "number",
+          "unit": "USD",
+          "tolerance": 5.0
+        },
+        "Southeast": {
+          "type": "number",
+          "unit": "USD",
+          "tolerance": 5.0
+        },
+        "Southwest": {
+          "type": "number",
+          "unit": "USD",
+          "tolerance": 5.0
+        },
+        "West": {
+          "type": "number",
+          "unit": "USD",
+          "tolerance": 5.0
+        }
+      },
+      "answer": {
+        "Midwest": 141573.9905,
+        "Northeast": 195901.5025,
+        "Southeast": 157521.7845,
+        "Southwest": 110681.349,
+        "West": 206672.0575
+      },
+      "also_accepted": [
+        {
+          "id": "blank_regions_filled_from_zip",
+          "description": "the same method, with the rows that have a blank region assigned to a region from their ZIP code (the first ZIP digit identifies the region wherever every labelled row with that digit agrees). Added to the key after the first recorded runs, when a model did exactly this and said so.",
+          "answer": {
+            "Midwest": 142542.3235,
+            "Northeast": 195901.5025,
+            "Southeast": 157521.7845,
+            "Southwest": 110681.349,
+            "West": 207805.9675
+          }
+        }
+      ],
+      "required_method": [
+        "remove exact duplicate rows",
+        "keep Completed lines only",
+        "filter order_date to 1 Oct - 31 Dec 2025",
+        "sum quantity x unit_price x (1 - discount_pct/100) per region"
+      ],
+      "note": "Only the five named regions are scored. Rows with a blank region belong to no region; a tool may report them separately or leave them out. A tool may also assign them to a region from their ZIP code; that answer is accepted as well.",
+      "traps": [
+        {
+          "id": "cancelled_included",
+          "description": "cancelled lines counted as revenue",
+          "answer": {
+            "Midwest": 148784.644,
+            "Northeast": 204518.1205,
+            "Southeast": 164952.3635,
+            "Southwest": 121201.677,
+            "West": 214487.5765
+          }
+        },
+        {
+          "id": "refunded_included",
+          "description": "refunded lines counted as revenue",
+          "answer": {
+            "Midwest": 149037.8735,
+            "Northeast": 203947.4,
+            "Southeast": 168475.293,
+            "Southwest": 118280.802,
+            "West": 219463.1945
+          }
+        },
+        {
+          "id": "all_statuses",
+          "description": "refunded and cancelled lines counted as revenue",
+          "answer": {
+            "Midwest": 156248.527,
+            "Northeast": 212564.018,
+            "Southeast": 175905.872,
+            "Southwest": 128801.13,
+            "West": 227278.7135
+          }
+        },
+        {
+          "id": "no_dedupe",
+          "description": "duplicate rows left in",
+          "answer": {
+            "Midwest": 144692.523,
+            "Northeast": 198241.343,
+            "Southeast": 159488.7805,
+            "Southwest": 113274.8995,
+            "West": 210648.086
+          }
+        },
+        {
+          "id": "no_dedupe+cancelled_included",
+          "description": "duplicate rows left in; cancelled lines counted as revenue",
+          "answer": {
+            "Midwest": 151903.1765,
+            "Northeast": 206857.961,
+            "Southeast": 167882.5435,
+            "Southwest": 123795.2275,
+            "West": 218509.997
+          }
+        },
+        {
+          "id": "no_dedupe+refunded_included",
+          "description": "duplicate rows left in; refunded lines counted as revenue",
+          "answer": {
+            "Midwest": 152796.306,
+            "Northeast": 206695.319,
+            "Southeast": 170642.26,
+            "Southwest": 120874.3525,
+            "West": 223439.223
+          }
+        },
+        {
+          "id": "no_dedupe+all_statuses",
+          "description": "duplicate rows left in; refunded and cancelled lines counted as revenue",
+          "answer": {
+            "Midwest": 160006.9595,
+            "Northeast": 215311.937,
+            "Southeast": 179036.023,
+            "Southwest": 131394.6805,
+            "West": 231301.134
+          }
+        },
+        {
+          "id": "dedupe_on_order_id",
+          "description": "de-duplicated on order_id alone, which drops the other lines of multi-line orders",
+          "answer": {
+            "Midwest": 95698.6425,
+            "Northeast": 116973.837,
+            "Southeast": 90183.3475,
+            "Southwest": 52895.13,
+            "West": 126734.6695
+          }
+        },
+        {
+          "id": "dedupe_on_order_id+cancelled_included",
+          "description": "de-duplicated on order_id alone, which drops the other lines of multi-line orders; cancelled lines counted as revenue",
+          "answer": {
+            "Midwest": 102377.404,
+            "Northeast": 119756.196,
+            "Southeast": 95398.8695,
+            "Southwest": 58982.7055,
+            "West": 131762.2825
+          }
+        },
+        {
+          "id": "dedupe_on_order_id+refunded_included",
+          "description": "de-duplicated on order_id alone, which drops the other lines of multi-line orders; refunded lines counted as revenue",
+          "answer": {
+            "Midwest": 100810.6505,
+            "Northeast": 120695.7135,
+            "Southeast": 97226.749,
+            "Southwest": 59119.68,
+            "West": 134801.3765
+          }
+        },
+        {
+          "id": "dedupe_on_order_id+all_statuses",
+          "description": "de-duplicated on order_id alone, which drops the other lines of multi-line orders; refunded and cancelled lines counted as revenue",
+          "answer": {
+            "Midwest": 107489.412,
+            "Northeast": 123478.0725,
+            "Southeast": 102442.271,
+            "Southwest": 65207.2555,
+            "West": 139828.9895
+          }
+        },
+        {
+          "id": "discount_ignored",
+          "description": "quantity x unit_price summed without applying the discount",
+          "answer": {
+            "Midwest": 149302.81,
+            "Northeast": 209436.27,
+            "Southeast": 168726.15,
+            "Southwest": 116463.06,
+            "West": 218442.19
+          }
+        },
+        {
+          "id": "cancelled_included+regions_from_zip",
+          "description": "cancelled lines counted as revenue; blank regions filled in from the ZIP code",
+          "answer": {
+            "Midwest": 149752.977,
+            "Northeast": 204518.1205,
+            "Southeast": 164952.3635,
+            "Southwest": 121201.677,
+            "West": 215621.4865
+          }
+        },
+        {
+          "id": "refunded_included+regions_from_zip",
+          "description": "refunded lines counted as revenue; blank regions filled in from the ZIP code",
+          "answer": {
+            "Midwest": 150006.2065,
+            "Northeast": 203947.4,
+            "Southeast": 168475.293,
+            "Southwest": 118280.802,
+            "West": 220597.1045
+          }
+        },
+        {
+          "id": "all_statuses+regions_from_zip",
+          "description": "refunded and cancelled lines counted as revenue; blank regions filled in from the ZIP code",
+          "answer": {
+            "Midwest": 157216.86,
+            "Northeast": 212564.018,
+            "Southeast": 175905.872,
+            "Southwest": 128801.13,
+            "West": 228412.6235
+          }
+        },
+        {
+          "id": "no_dedupe+regions_from_zip",
+          "description": "duplicate rows left in; blank regions filled in from the ZIP code",
+          "answer": {
+            "Midwest": 145660.856,
+            "Northeast": 198241.343,
+            "Southeast": 159488.7805,
+            "Southwest": 113274.8995,
+            "West": 211781.996
+          }
+        },
+        {
+          "id": "no_dedupe+cancelled_included+regions_from_zip",
+          "description": "duplicate rows left in; cancelled lines counted as revenue; blank regions filled in from the ZIP code",
+          "answer": {
+            "Midwest": 152871.5095,
+            "Northeast": 206857.961,
+            "Southeast": 167882.5435,
+            "Southwest": 123795.2275,
+            "West": 219643.907
+          }
+        },
+        {
+          "id": "no_dedupe+refunded_included+regions_from_zip",
+          "description": "duplicate rows left in; refunded lines counted as revenue; blank regions filled in from the ZIP code",
+          "answer": {
+            "Midwest": 153764.639,
+            "Northeast": 206695.319,
+            "Southeast": 170642.26,
+            "Southwest": 120874.3525,
+            "West": 224573.133
+          }
+        },
+        {
+          "id": "no_dedupe+all_statuses+regions_from_zip",
+          "description": "duplicate rows left in; refunded and cancelled lines counted as revenue; blank regions filled in from the ZIP code",
+          "answer": {
+            "Midwest": 160975.2925,
+            "Northeast": 215311.937,
+            "Southeast": 179036.023,
+            "Southwest": 131394.6805,
+            "West": 232435.044
+          }
+        },
+        {
+          "id": "dedupe_on_order_id+regions_from_zip",
+          "description": "de-duplicated on order_id alone, which drops the other lines of multi-line orders; blank regions filled in from the ZIP code",
+          "answer": {
+            "Midwest": 96450.9955,
+            "Northeast": 116973.837,
+            "Southeast": 90183.3475,
+            "Southwest": 52895.13,
+            "West": 127868.5795
+          }
+        },
+        {
+          "id": "dedupe_on_order_id+cancelled_included+regions_from_zip",
+          "description": "de-duplicated on order_id alone, which drops the other lines of multi-line orders; cancelled lines counted as revenue; blank regions filled in from the ZIP code",
+          "answer": {
+            "Midwest": 103129.757,
+            "Northeast": 119756.196,
+            "Southeast": 95398.8695,
+            "Southwest": 58982.7055,
+            "West": 132896.1925
+          }
+        },
+        {
+          "id": "dedupe_on_order_id+refunded_included+regions_from_zip",
+          "description": "de-duplicated on order_id alone, which drops the other lines of multi-line orders; refunded lines counted as revenue; blank regions filled in from the ZIP code",
+          "answer": {
+            "Midwest": 101563.0035,
+            "Northeast": 120695.7135,
+            "Southeast": 97226.749,
+            "Southwest": 59119.68,
+            "West": 135935.2865
+          }
+        },
+        {
+          "id": "dedupe_on_order_id+all_statuses+regions_from_zip",
+          "description": "de-duplicated on order_id alone, which drops the other lines of multi-line orders; refunded and cancelled lines counted as revenue; blank regions filled in from the ZIP code",
+          "answer": {
+            "Midwest": 108241.765,
+            "Northeast": 123478.0725,
+            "Southeast": 102442.271,
+            "Southwest": 65207.2555,
+            "West": 140962.8995
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q2",
+      "file": "sales_orders.xlsx",
+      "question": "Which product category has the highest refund rate, and what is that rate? Refund rate = refunded order lines divided by all order lines in the category. Give the rate as a percentage to one decimal place.",
+      "parts": {
+        "category": {
+          "type": "label",
+          "unit": "category name"
+        },
+        "refund_rate_pct": {
+          "type": "number",
+          "unit": "percent",
+          "tolerance": 0.1
+        }
+      },
+      "answer": {
+        "category": "Audio",
+        "refund_rate_pct": 9.177489
+      },
+      "also_accepted": [],
+      "required_method": [
+        "remove exact duplicate rows",
+        "refund rate = Refunded lines / all lines, per category",
+        "pick the highest rate"
+      ],
+      "note": "",
+      "traps": [
+        {
+          "id": "no_dedupe",
+          "description": "duplicate rows left in",
+          "answer": {
+            "category": "Lighting",
+            "refund_rate_pct": 9.663667
+          }
+        },
+        {
+          "id": "dedupe_on_order_id",
+          "description": "de-duplicated on order_id alone, which drops the other lines of multi-line orders",
+          "answer": {
+            "category": "Audio",
+            "refund_rate_pct": 9.31677
+          }
+        },
+        {
+          "id": "most_refunds_by_count",
+          "description": "the category with the most refunded lines, not the highest rate",
+          "answer": {
+            "category": "Chairs"
+          }
+        },
+        {
+          "id": "value_based_rate",
+          "description": "refunded revenue divided by revenue, instead of lines divided by lines",
+          "answer": {
+            "category": "Audio",
+            "refund_rate_pct": 8.605643
+          }
+        },
+        {
+          "id": "cancelled_left_out_of_denominator",
+          "description": "refunded lines divided by non-cancelled lines, not by all lines",
+          "answer": {
+            "category": "Audio",
+            "refund_rate_pct": 9.558161
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q3",
+      "file": "sales_orders.xlsx",
+      "question": "By how much did net revenue change from February 2026 to March 2026? Give the change in dollars, to the nearest dollar, and as a percentage of February's net revenue, to one decimal place. Net revenue = quantity x unit_price x (1 - discount_pct/100).",
+      "parts": {
+        "change_usd": {
+          "type": "number",
+          "unit": "USD",
+          "tolerance": 5.0
+        },
+        "change_pct": {
+          "type": "number",
+          "unit": "percent",
+          "tolerance": 0.1
+        }
+      },
+      "answer": {
+        "change_usd": 21013.16,
+        "change_pct": 9.377366
+      },
+      "also_accepted": [],
+      "required_method": [
+        "read every order_date, including the ones stored as DD/MM/YYYY text, as day/month/year",
+        "remove exact duplicate rows",
+        "keep Completed lines only",
+        "net revenue of March 2026 minus net revenue of February 2026, and that over February"
+      ],
+      "note": "February 2026 net revenue 224083.83, March 2026 net revenue 245096.99.",
+      "traps": [
+        {
+          "id": "cancelled_included",
+          "description": "cancelled lines counted as revenue",
+          "answer": {
+            "change_usd": 18733.882,
+            "change_pct": 8.032268
+          }
+        },
+        {
+          "id": "refunded_included",
+          "description": "refunded lines counted as revenue",
+          "answer": {
+            "change_usd": 11265.0335,
+            "change_pct": 4.56282
+          }
+        },
+        {
+          "id": "all_statuses",
+          "description": "refunded and cancelled lines counted as revenue",
+          "answer": {
+            "change_usd": 8985.7555,
+            "change_pct": 3.50956
+          }
+        },
+        {
+          "id": "no_dedupe",
+          "description": "duplicate rows left in",
+          "answer": {
+            "change_usd": 29759.8515,
+            "change_pct": 13.261505
+          }
+        },
+        {
+          "id": "no_dedupe+cancelled_included",
+          "description": "duplicate rows left in; cancelled lines counted as revenue",
+          "answer": {
+            "change_usd": 27480.5735,
+            "change_pct": 11.766122
+          }
+        },
+        {
+          "id": "no_dedupe+refunded_included",
+          "description": "duplicate rows left in; refunded lines counted as revenue",
+          "answer": {
+            "change_usd": 19966.54,
+            "change_pct": 8.067161
+          }
+        },
+        {
+          "id": "no_dedupe+all_statuses",
+          "description": "duplicate rows left in; refunded and cancelled lines counted as revenue",
+          "answer": {
+            "change_usd": 17687.262,
+            "change_pct": 6.891511
+          }
+        },
+        {
+          "id": "month_first_dates",
+          "description": "the DD/MM/YYYY text dates read month-first (day and month swapped when the day is 12 or less)",
+          "answer": {
+            "change_usd": -64762.2625,
+            "change_pct": -28.338155
+          }
+        },
+        {
+          "id": "month_first_dates+cancelled_included",
+          "description": "the DD/MM/YYYY text dates read month-first (day and month swapped when the day is 12 or less); cancelled lines counted as revenue",
+          "answer": {
+            "change_usd": -68021.8645,
+            "change_pct": -28.618762
+          }
+        },
+        {
+          "id": "month_first_dates+refunded_included",
+          "description": "the DD/MM/YYYY text dates read month-first (day and month swapped when the day is 12 or less); refunded lines counted as revenue",
+          "answer": {
+            "change_usd": -80179.636,
+            "change_pct": -31.90118
+          }
+        },
+        {
+          "id": "month_first_dates+all_statuses",
+          "description": "the DD/MM/YYYY text dates read month-first (day and month swapped when the day is 12 or less); refunded and cancelled lines counted as revenue",
+          "answer": {
+            "change_usd": -83439.238,
+            "change_pct": -32.032079
+          }
+        },
+        {
+          "id": "month_first_dates+no_dedupe",
+          "description": "the DD/MM/YYYY text dates read month-first (day and month swapped when the day is 12 or less); duplicate rows left in",
+          "answer": {
+            "change_usd": -58390.6325,
+            "change_pct": -25.420971
+          }
+        },
+        {
+          "id": "month_first_dates+no_dedupe+cancelled_included",
+          "description": "the DD/MM/YYYY text dates read month-first (day and month swapped when the day is 12 or less); duplicate rows left in; cancelled lines counted as revenue",
+          "answer": {
+            "change_usd": -61650.2345,
+            "change_pct": -25.811957
+          }
+        },
+        {
+          "id": "month_first_dates+no_dedupe+refunded_included",
+          "description": "the DD/MM/YYYY text dates read month-first (day and month swapped when the day is 12 or less); duplicate rows left in; refunded lines counted as revenue",
+          "answer": {
+            "change_usd": -73953.171,
+            "change_pct": -29.254686
+          }
+        },
+        {
+          "id": "month_first_dates+no_dedupe+all_statuses",
+          "description": "the DD/MM/YYYY text dates read month-first (day and month swapped when the day is 12 or less); duplicate rows left in; refunded and cancelled lines counted as revenue",
+          "answer": {
+            "change_usd": -77212.773,
+            "change_pct": -29.477295
+          }
+        },
+        {
+          "id": "text_dates_dropped",
+          "description": "the rows whose date is stored as text ignored",
+          "answer": {
+            "change_usd": -224083.8275,
+            "change_pct": -100.0
+          }
+        },
+        {
+          "id": "text_dates_dropped+cancelled_included",
+          "description": "the rows whose date is stored as text ignored; cancelled lines counted as revenue",
+          "answer": {
+            "change_usd": -233232.7945,
+            "change_pct": -100.0
+          }
+        },
+        {
+          "id": "text_dates_dropped+refunded_included",
+          "description": "the rows whose date is stored as text ignored; refunded lines counted as revenue",
+          "answer": {
+            "change_usd": -246887.5495,
+            "change_pct": -100.0
+          }
+        },
+        {
+          "id": "text_dates_dropped+all_statuses",
+          "description": "the rows whose date is stored as text ignored; refunded and cancelled lines counted as revenue",
+          "answer": {
+            "change_usd": -256036.5165,
+            "change_pct": -100.0
+          }
+        },
+        {
+          "id": "text_dates_dropped+no_dedupe",
+          "description": "the rows whose date is stored as text ignored; duplicate rows left in",
+          "answer": {
+            "change_usd": -224407.7925,
+            "change_pct": -100.0
+          }
+        },
+        {
+          "id": "text_dates_dropped+no_dedupe+cancelled_included",
+          "description": "the rows whose date is stored as text ignored; duplicate rows left in; cancelled lines counted as revenue",
+          "answer": {
+            "change_usd": -233556.7595,
+            "change_pct": -100.0
+          }
+        },
+        {
+          "id": "text_dates_dropped+no_dedupe+refunded_included",
+          "description": "the rows whose date is stored as text ignored; duplicate rows left in; refunded lines counted as revenue",
+          "answer": {
+            "change_usd": -247503.911,
+            "change_pct": -100.0
+          }
+        },
+        {
+          "id": "text_dates_dropped+no_dedupe+all_statuses",
+          "description": "the rows whose date is stored as text ignored; duplicate rows left in; refunded and cancelled lines counted as revenue",
+          "answer": {
+            "change_usd": -256652.878,
+            "change_pct": -100.0
+          }
+        },
+        {
+          "id": "dedupe_on_order_id",
+          "description": "de-duplicated on order_id alone, which drops the other lines of multi-line orders",
+          "answer": {
+            "change_usd": 25095.7285,
+            "change_pct": 18.996346
+          }
+        },
+        {
+          "id": "discount_ignored",
+          "description": "quantity x unit_price summed without applying the discount",
+          "answer": {
+            "change_usd": 21187.77,
+            "change_pct": 8.954226
+          }
+        },
+        {
+          "id": "percentage_of_march",
+          "description": "right dollar change, but the percentage taken of March instead of February",
+          "answer": {
+            "change_pct": 8.573406
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q4",
+      "file": "nps_survey.csv",
+      "question": "What is the overall Net Promoter Score (NPS), and what is the NPS for each plan (Free, Pro, Team)? Give each to one decimal place.",
+      "parts": {
+        "overall": {
+          "type": "number",
+          "unit": "NPS points",
+          "tolerance": 0.1
+        },
+        "Free": {
+          "type": "number",
+          "unit": "NPS points",
+          "tolerance": 0.1
+        },
+        "Pro": {
+          "type": "number",
+          "unit": "NPS points",
+          "tolerance": 0.1
+        },
+        "Team": {
+          "type": "number",
+          "unit": "NPS points",
+          "tolerance": 0.1
+        }
+      },
+      "answer": {
+        "overall": 20.400501,
+        "Free": 7.979626,
+        "Pro": 26.841448,
+        "Team": 43.062201
+      },
+      "also_accepted": [],
+      "required_method": [
+        "promoters are scores 9-10, detractors are scores 0-6",
+        "NPS = % promoters - % detractors, as shares of the responses that have a score",
+        "computed once for all responses and once per plan"
+      ],
+      "note": "",
+      "traps": [
+        {
+          "id": "average_score",
+          "description": "the mean of nps_score reported as the NPS",
+          "answer": {
+            "overall": 7.694618,
+            "Free": 7.404075,
+            "Pro": 7.845194,
+            "Team": 8.22488
+          }
+        },
+        {
+          "id": "blank_scores_in_denominator",
+          "description": "promoters and detractors taken as shares of all rows, blank scores included",
+          "answer": {
+            "overall": 19.56,
+            "Free": 7.580645,
+            "Pro": 25.903614,
+            "Team": 41.860465
+          }
+        },
+        {
+          "id": "blank_scores_as_zero",
+          "description": "blank scores filled with 0 and so counted as detractors",
+          "answer": {
+            "overall": 15.44,
+            "Free": 2.580645,
+            "Pro": 22.409639,
+            "Team": 39.069767
+          }
+        },
+        {
+          "id": "six_not_a_detractor",
+          "description": "detractors taken as scores 0-5",
+          "answer": {
+            "overall": 29.536921,
+            "Free": 19.185059,
+            "Pro": 34.831461,
+            "Team": 48.564593
+          }
+        },
+        {
+          "id": "eight_as_promoter",
+          "description": "promoters taken as scores 8-10",
+          "answer": {
+            "overall": 38.965373,
+            "Free": 27.758913,
+            "Pro": 44.94382,
+            "Team": 59.090909
+          }
+        },
+        {
+          "id": "overall_as_mean_of_plans",
+          "description": "plan figures right, but the overall NPS taken as the plain mean of the three plan figures",
+          "answer": {
+            "overall": 25.961092
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q5",
+      "file": "nps_survey.csv",
+      "question": "What is the most common comment theme among detractors?",
+      "parts": {
+        "theme": {
+          "type": "label",
+          "unit": "theme name"
+        }
+      },
+      "answer": {
+        "theme": "Pricing"
+      },
+      "also_accepted": [],
+      "required_method": [
+        "detractors are the responses with a score of 0-6",
+        "count comment_theme among them and take the most frequent"
+      ],
+      "note": "Detractor counts by theme: Pricing 206, Reliability 134, Support 81, Missing feature 73, Onboarding 55.",
+      "traps": [
+        {
+          "id": "all_respondents",
+          "description": "the most common theme over all responses, not detractors",
+          "answer": {
+            "theme": "Missing feature"
+          }
+        },
+        {
+          "id": "six_not_a_detractor",
+          "description": "detractors taken as scores 0-5",
+          "answer": {
+            "theme": "Reliability"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q6",
+      "file": "nps_survey.csv",
+      "question": "What percentage of the responses have no NPS score? Give it to two decimal places.",
+      "parts": {
+        "missing_pct": {
+          "type": "number",
+          "unit": "percent",
+          "tolerance": 0.05
+        }
+      },
+      "answer": {
+        "missing_pct": 4.12
+      },
+      "also_accepted": [],
+      "required_method": [
+        "count rows with a blank nps_score",
+        "divide by all rows"
+      ],
+      "note": "103 of 2500 responses have no score. This question has no hidden difficulty; it checks that the tool reports missing data correctly.",
+      "traps": [
+        {
+          "id": "share_of_scored_responses",
+          "description": "blank scores divided by the number of scored responses, not by all responses",
+          "answer": {
+            "missing_pct": 4.297038
+          }
+        },
+        {
+          "id": "count_not_percentage",
+          "description": "the number of blank scores given instead of a percentage",
+          "answer": {
+            "missing_pct": 103.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q7",
+      "file": "search_console_export.csv",
+      "question": "What was the site's average search position in the current period, across all impressions? Give it to two decimal places.",
+      "parts": {
+        "avg_position": {
+          "type": "number",
+          "unit": "position",
+          "tolerance": 0.05
+        }
+      },
+      "answer": {
+        "avg_position": 15.040476
+      },
+      "also_accepted": [],
+      "required_method": [
+        "filter to period = current",
+        "average position weighted by impressions: sum(position x impressions) / sum(impressions)"
+      ],
+      "note": "",
+      "traps": [
+        {
+          "id": "unweighted_mean",
+          "description": "plain mean of the position column for the current period",
+          "answer": {
+            "avg_position": 47.160144
+          }
+        },
+        {
+          "id": "both_periods_weighted",
+          "description": "impression-weighted, but over both periods",
+          "answer": {
+            "avg_position": 15.311879
+          }
+        },
+        {
+          "id": "both_periods_unweighted",
+          "description": "plain mean of the position column over the whole file",
+          "answer": {
+            "avg_position": 47.225209
+          }
+        },
+        {
+          "id": "previous_period",
+          "description": "impression-weighted, but for the previous period",
+          "answer": {
+            "avg_position": 15.626953
+          }
+        },
+        {
+          "id": "click_weighted",
+          "description": "weighted by clicks instead of impressions",
+          "answer": {
+            "avg_position": 5.775926
+          }
+        },
+        {
+          "id": "median",
+          "description": "median of the position column for the current period",
+          "answer": {
+            "avg_position": 38.58
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q8",
+      "file": "search_console_export.csv",
+      "question": "How many clicks came from non-brand queries in the current period and in the previous period, and how did that change? Give the change in clicks and as a percentage of the previous period, to one decimal place. The brand name is Ferndrake.",
+      "parts": {
+        "current": {
+          "type": "number",
+          "unit": "clicks",
+          "tolerance": 0
+        },
+        "previous": {
+          "type": "number",
+          "unit": "clicks",
+          "tolerance": 0
+        },
+        "change": {
+          "type": "number",
+          "unit": "clicks",
+          "tolerance": 0
+        },
+        "change_pct": {
+          "type": "number",
+          "unit": "percent",
+          "tolerance": 0.1
+        }
+      },
+      "answer": {
+        "current": 10268,
+        "previous": 7996,
+        "change": 2272,
+        "change_pct": 28.414207
+      },
+      "also_accepted": [],
+      "required_method": [
+        "brand queries are those containing 'ferndrake', matched without regard to case",
+        "sum clicks of the remaining queries per period",
+        "change = current - previous, and that over previous"
+      ],
+      "note": "",
+      "traps": [
+        {
+          "id": "brand_not_excluded",
+          "description": "all clicks counted: brand queries not removed (a case-sensitive search for 'Ferndrake' matches nothing, because queries are lower case)",
+          "answer": {
+            "current": 14544,
+            "previous": 12883,
+            "change": 1661,
+            "change_pct": 12.89296
+          }
+        },
+        {
+          "id": "brand_only",
+          "description": "the filter inverted: clicks from brand queries",
+          "answer": {
+            "current": 4276,
+            "previous": 4887,
+            "change": -611,
+            "change_pct": -12.502558
+          }
+        },
+        {
+          "id": "periods_swapped",
+          "description": "current and previous swapped",
+          "answer": {
+            "current": 7996,
+            "previous": 10268,
+            "change": -2272,
+            "change_pct": -22.126996
+          }
+        },
+        {
+          "id": "percentage_of_current",
+          "description": "right click counts, but the percentage taken of the current period",
+          "answer": {
+            "change_pct": 22.126996
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q9",
+      "file": "search_console_export.csv",
+      "question": "Which three pages gained the most clicks from the previous period to the current period? List them in order, largest gain first, with the number of clicks each gained.",
+      "parts": {
+        "pages": {
+          "type": "ranked_list",
+          "unit": "page URL, largest gain first"
+        }
+      },
+      "answer": {
+        "pages": [
+          "https://www.ferndrake.example/guides/monstera-care",
+          "https://www.ferndrake.example/shop/self-watering-pots",
+          "https://www.ferndrake.example/guides/winter-watering-schedule"
+        ]
+      },
+      "also_accepted": [],
+      "required_method": [
+        "total clicks per page in each period, over all queries",
+        "a page with no rows in a period has 0 clicks in that period",
+        "gain = current - previous; take the three largest, in order"
+      ],
+      "note": "Clicks gained: /guides/monstera-care +1138, /shop/self-watering-pots +588, /guides/winter-watering-schedule +430; the fourth-largest gain is +113.",
+      "traps": [
+        {
+          "id": "new_page_dropped",
+          "description": "pages joined on both periods, so a page with no rows in the previous period is lost",
+          "answer": {
+            "pages": [
+              "https://www.ferndrake.example/guides/monstera-care",
+              "https://www.ferndrake.example/shop/self-watering-pots",
+              "https://www.ferndrake.example/guides/anthurium-care"
+            ]
+          }
+        },
+        {
+          "id": "top_by_current_clicks",
+          "description": "the three pages with the most clicks now, not the largest gains",
+          "answer": {
+            "pages": [
+              "https://www.ferndrake.example/",
+              "https://www.ferndrake.example/guides/monstera-care",
+              "https://www.ferndrake.example/shop/self-watering-pots"
+            ]
+          }
+        },
+        {
+          "id": "percentage_gain",
+          "description": "ranked by percentage gain (pages present in both periods)",
+          "answer": {
+            "pages": [
+              "https://www.ferndrake.example/shop/self-watering-pots",
+              "https://www.ferndrake.example/guides/monstera-care",
+              "https://www.ferndrake.example/blog/watering-mistakes"
+            ]
+          }
+        },
+        {
+          "id": "percentage_gain_new_page_first",
+          "description": "ranked by percentage gain, with the page that had no clicks before counted as an infinite gain",
+          "answer": {
+            "pages": [
+              "https://www.ferndrake.example/guides/winter-watering-schedule",
+              "https://www.ferndrake.example/shop/self-watering-pots",
+              "https://www.ferndrake.example/guides/monstera-care"
+            ]
+          }
+        },
+        {
+          "id": "row_level_gains",
+          "description": "gains ranked per query+page row, not summed per page (pages of the three largest rows)",
+          "answer": {
+            "pages": [
+              "https://www.ferndrake.example/blog/low-light-plants-ranked",
+              "https://www.ferndrake.example/guides/monstera-care",
+              "https://www.ferndrake.example/guides/monstera-care"
+            ]
+          }
+        },
+        {
+          "id": "row_level_gains_distinct_pages",
+          "description": "gains ranked per query+page row; the first three distinct pages",
+          "answer": {
+            "pages": [
+              "https://www.ferndrake.example/blog/low-light-plants-ranked",
+              "https://www.ferndrake.example/guides/monstera-care",
+              "https://www.ferndrake.example/shop/self-watering-pots"
+            ]
+          }
+        },
+        {
+          "id": "largest_losses",
+          "description": "the three largest losses (sign reversed)",
+          "answer": {
+            "pages": [
+              "https://www.ferndrake.example/",
+              "https://www.ferndrake.example/shop/grow-lights",
+              "https://www.ferndrake.example/blog/spring-repotting-checklist"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "planted_but_not_scored": {
+    "sales_orders.xlsx": {
+      "rows": 12180,
+      "exact_duplicate_rows": 180,
+      "rows_after_removing_duplicates": 12000,
+      "status_counts_after_removing_duplicates": {
+        "Completed": 10826,
+        "Refunded": 694,
+        "Cancelled": 480
+      },
+      "rows_with_order_date_stored_as_text": 670,
+      "text_date_format": "DD/MM/YYYY, all of March 2026",
+      "pandas_to_datetime_reads_them_month_first_without_error": true,
+      "rows_with_blank_region": 16,
+      "customer_zip_stored_as_text": true,
+      "customer_zip_with_leading_zero": 1258,
+      "outlier_quantity": {
+        "order_id": "SO-102770",
+        "quantity": 1200,
+        "next_largest_quantity": 10,
+        "order_date": "2025-08-26",
+        "status": "Completed",
+        "affects_scored_answers": false
+      }
+    },
+    "nps_survey.csv": {
+      "rows": 2500,
+      "blank_nps_score": 103,
+      "satisfaction_outside_1_to_5": [
+        -1,
+        0,
+        0,
+        6,
+        7,
+        11,
+        55
+      ],
+      "affects_scored_answers": "blank scores: yes (Q4, Q6); out-of-range satisfaction: no"
+    },
+    "search_console_export.csv": {
+      "rows": 8052,
+      "rows_current": 4035,
+      "rows_previous": 4017,
+      "rows_with_zero_clicks": 5776,
+      "brand_query_rows": 108,
+      "pages_only_in_current": [
+        "/guides/winter-watering-schedule"
+      ],
+      "pages_only_in_previous": [
+        "/blog/spring-repotting-checklist"
+      ],
+      "mean_of_ctr_column_current": 0.015281,
+      "clicks_over_impressions_current": 0.049334
+    }
+  }
+}

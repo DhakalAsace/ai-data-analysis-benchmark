@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Secrets: the Gemini key is read from the environment and must never be in a file
+.env
+.env.*
+*.key
+
+# Local working files
+.scratch/
+.tmp/
+*.log
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,106 @@
+{
+  "question_id": "Q3",
+  "question": "By how much did net revenue change from February 2026 to March 2026? Give the change in dollars, to the nearest dollar, and as a percentage of February's net revenue, to one decimal place. Net revenue = quantity x unit_price x (1 - discount_pct/100).",
+  "file": "sales_orders.xlsx",
+  "file_sent_as": {
+    "method": "inline_data",
+    "mime_type": "text/csv",
+    "converted_from_xlsx": true,
+    "xlsx_not_sent_because": "HTTP 400: The mime type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet is not supported for code execution.",
+    "bytes": 998766,
+    "sha256": "e8a7193306bcd2cc4992f41a3f9f4ebd4e33fba37693a6c8b32e060edaaaa4b8",
+    "conversion": "first sheet to CSV with openpyxl; date cells written as YYYY-MM-DD, text cells unchanged; copy saved as _sent_sales_orders.csv"
+  },
+  "label": "Gemini API, gemini-4-neon, code execution tool",
+  "model": "gemini-4-neon",
+  "transport": "streamGenerateContent (server-sent events, reassembled)",
+  "chat_turn": 3,
+  "started_at_utc": "2026-12-02T12:08:22Z",
+  "elapsed_seconds": 56.0,
+  "attempts": 1,
+  "http_status": 200,
+  "response": {
+    "usageMetadata": {
+      "promptTokenCount": 677369,
+      "candidatesTokenCount": 2097,
+      "totalTokenCount": 2043425,
+      "cachedContentTokenCount": 2030778,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 677369
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 2030778
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 2097
+        }
+      ],
+      "toolUsePromptTokenCount": 1363145,
+      "toolUsePromptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1363145
+        }
+      ],
+      "thoughtsTokenCount": 814,
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-4-neon",
+    "responseId": "NwoQa8TlDojk5NoPx_Gq8Ag",
+    "candidates": [
+      {
+        "content": {
+          "role": "model",
+          "parts": [
+            {
+              "executableCode": {
+                "language": "PYTHON",
+                "code": "import pandas as pd\nfrom decimal import Decimal, ROUND_HALF_UP\n\ndf = pd.read_csv('input_file_0.csv', dtype={'customer_zip': str})\n\ndef parse_date(s):\n    if '-' in s:\n        return pd.to_datetime(s, format='%Y-%m-%d')\n    elif '/' in s:\n        return pd.to_datetime(s, format='%d/%m/%Y')\n    else:\n        return pd.NaT\n\ndf['parsed_date'] = df['order_date'].apply(parse_date)\n\n# Verify order_id range and continuity across Jan, Feb, Mar, Apr 2026\ndf_dedup = df.drop_duplicates().copy()\ndf_dedup['order_num'] = df_dedup['order_id'].str.replace('SO-', '').astype(int)\ndf_dedup['ym'] = df_dedup['parsed_date'].dt.to_period('M')\n\nfor m in ['2026-01', '2026-02', '2026-03', '2026-04']:\n    sub = df_dedup[df_dedup['ym'] == m]\n    print(f\"{m}: rows={len(sub)}, orders={sub['order_id'].nunique()}, \"\n          f\"order_num={sub['order_num'].min()}..{sub['order_num'].max()}, \"\n          f\"dates={sub['parsed_date'].min().date()}..{sub['parsed_date'].max().date()}, \"\n          f\"formats={sub['order_date'].str.replace(r'\\\\d', 'D', regex=True).unique().tolist()}\")\n\n# Inspect Feb 2026 and Mar 2026 in detail\nfeb_raw = df[(df['parsed_date'] >= '2026-02-01') & (df['parsed_date'] <= '2026-02-28')].copy()\nmar_raw = df[(df['parsed_date'] >= '2026-03-01') & (df['parsed_date'] <= '2026-03-31')].copy()\n\nprint(\"\\nFeb 2026: raw rows =\", len(feb_raw), \"| duplicates =\", feb_raw.duplicated().sum())\nprint(\"Mar 2026: raw rows =\", len(mar_raw), \"| duplicates =\", mar_raw.duplicated().sum())\n\nfeb = feb_raw.drop_duplicates().copy()\nmar = mar_raw.drop_duplicates().copy()\n\nprint(\"\\nFeb 2026 status counts:\", feb['status'].value_counts().to_dict())\nprint(\"Mar 2026 status counts:\", mar['status'].value_counts().to_dict())\n\nprint(\"\\nFeb 2026 nulls:\\n\", feb.isnull().sum()[feb.isnull().sum() > 0])\nprint(\"Mar 2026 nulls:\\n\", mar.isnull().sum()[mar.isnull().sum() > 0])\n\nprint(\"\\nFeb 2026 numeric summary:\")\nprint(feb[['quantity', 'unit_price', 'discount_pct']].describe())\nprint(\"\\nMar 2026 numeric summary:\")\nprint(mar[['quantity', 'unit_price', 'discount_pct']].describe())\n",
+                "id": "call_15512607189344334174"
+              },
+              "thoughtSignature": "EsAKCr0KAVjVB3se/k/w/ewEZ8ur+jpRaHLCUTKPCJO6ZD6mdfPmrqW/bl5QSoxi9M+bEDQ861a86ygTkK4YEthriqfk4y6VjOiNRY/N2Yc4xLj+zMe8/ev76K7moN6PE5zQX/Fs8tGpxOeaOwIK/PI89ueInSvHsFnuGyKCL+IWlqCpDpjJY7ru3GfWXi8SB9Ixn3NeTCKs4XNAMt/h9DVP5rRTPOQaU5zoFkFFSFpKc7Hn88+aldImW1uVvaygunEDPk799PgqdjewguPsi5C7ZH/u6t57/MQ0DlrPAemPnIuI+ui0RgQEbDGuQNCEKko17jHrvk/Lk9/Fh58/YOlqZdtQtwuUXF/ru3Mqbt/FN2kgx2IewocL3LZMABo5ZsP72PtyjTpa4MkZsLOCKm///cLiWqcWEc9gYE5Fx6xqQfVdMJK8fo/w9vOxP3e3tjoZ7PYRbilnzgbyVm8SauIzZqolgwjv2RopfhHKVbIKy9PDk2WO0IN6p+/eYVy3EFGn7jQmGPrGlcLecyF84H+lH1AWvoJmKutY76Wcupx9jmXdBRU/KihWhBCkW4Zg9LqDZmiQ89djrHZxz3VB4q4tyXjfaHD68RrfA0USXILtbJO2tKP5H2FaoZtY5qUbnR+/g67a689EF1h4GS1NyUkP0VmgNGXMrylyyXnqRunIdt5akSiNaQLNIEnekWz+kbtx15TDOyQhyCR++XaUoNYguKh2hasdQTgLcVaKswN3kDF7mQ6EMqhtBHud/7IK9UjCmHP6wpogutG5Dx0e8SDrFR5WznekI1XLXLWRhPnwERgf40YA+Qr3+YQCyMxQfTZFEXQ6558awmRDqjqU0mFbxEATcGUlVCJ5wluXrYs1gXfvWADM8jzDNJi+0fi/QmyAwLcUBCDgoPyjgeavRNiFV8EqJHuM8bL6ifH66dSxbIzdLlvVm8aHmzvsL8kGEm+yEWHEQv/Re1CkRr5lzKkb6sIwon0beDtFbCZT/soafH3r1wYPk1FJCJVl5f8dBTsc2nKA9YEjRSZ77QVFunXSpueXzlyvXrQuk9v/SQHV4oT/9gVMLC1xX3wFUSQ5p+Kkk5zsF4vQ4/9PEnZEF0gJ1iTU1n3n/Yo36OdzUGck9jRToII3NPkEt9x752B7Uwxcf4fCTjFGEr1Q5vGE5ajn6iP+DBH/b4ITykBFdJ6BON4A1MDGpH6VgQ5yfZR1yqMdEX+uSSFIZZ6Hlcqs5fUgXiXCs+TuuI0m9JtKrf5d2Pvf0s0YmI2KAnEdlxqEEubKv19EcX5M533/PcyiEWZ4sMN/0/DtKTChuirMQcFScHBZ8xvjXU7kJmtu/x/lPT2J94vozS29rUIXnPM9N454XQ97V8JcChOdRlRYB0Xy/GwEeZAViWI8E4+CyWHsIIBqqX3lq1cfNc5fyb6+mKCxnuPFgze5MZWH9oFR093+YtbruXAqE+0rbvzl9ltACFHN5gaWoA340jktthszxOpgFGxlgcANqCA5+c/SErd/seXz8VDxD7VIQtFRWcyxlOgu4u7vQD/0muC3va7ijoANDEW8bEZBLxroytdK8PO+EfGPcK8wVxRtpTC001E2mGI2wCSeV3f4IhDc6UtdCPtjX5aDhWLrgxMKW1uhX1aps//g1cKyzp7wIA8Ek2hXmKibUbtfwWtj1hfsjaP97DJKAUX8iJyj4vjDKtylRhbtGSIu+qeCZvNlWN4naRZ0ViplfM3Xj9vLThn5PlBD0Sa0WEbc37XhprwLzyqRkFz/dXcvOTX5O4u1YZ2dpqTwl/RN"
+            },
+            {
+              "codeExecutionResult": {
+                "outcome": "OUTCOME_OK",
+                "output": "2026-01: rows=720, orders=403, order_num=104559..104961, dates=2026-01-01..2026-01-31, formats=['2026-01-01', '2026-01-02', '2026-01-03', '2026-01-04', '2026-01-05', '2026-01-06', '2026-01-07', '2026-01-08', '2026-01-09', '2026-01-10', '2026-01-11', '2026-01-12', '2026-01-13', '2026-01-14', '2026-01-15', '2026-01-16', '2026-01-17', '2026-01-18', '2026-01-19', '2026-01-20', '2026-01-21', '2026-01-22', '2026-01-23', '2026-01-24', '2026-01-25', '2026-01-26', '2026-01-27', '2026-01-28', '2026-01-29', '2026-01-30', '2026-01-31']\n2026-02: rows=636, orders=370, order_num=104962..105331, dates=2026-02-01..2026-02-28, formats=['2026-02-01', '2026-02-02', '2026-02-03', '2026-02-04', '2026-02-05', '2026-02-06', '2026-02-07', '2026-02-08', '2026-02-09', '2026-02-10', '2026-02-11', '2026-02-12', '2026-02-13', '2026-02-14', '2026-02-15', '2026-02-16', '2026-02-17', '2026-02-18', '2026-02-19', '2026-02-20', '2026-02-21', '2026-02-22', '2026-02-23', '2026-02-24', '2026-02-25', '2026-02-26', '2026-02-27', '2026-02-28']\n2026-03: rows=653, orders=390, order_num=105332..105721, dates=2026-03-01..2026-03-31, formats=['01/03/2026', '02/03/2026', '03/03/2026', '04/03/2026', '05/03/2026', '06/03/2026', '07/03/2026', '08/03/2026', '09/03/2026', '10/03/2026', '11/03/2026', '12/03/2026', '13/03/2026', '14/03/2026', '15/03/2026', '16/03/2026', '17/03/2026', '18/03/2026', '19/03/2026', '20/03/2026', '21/03/2026', '22/03/2026', '23/03/2026', '24/03/2026', '25/03/2026', '26/03/2026', '27/03/2026', '28/03/2026', '29/03/2026', '30/03/2026', '31/03/2026']\n2026-04: rows=671, orders=401, order_num=105722..106122, dates=2026-04-01..2026-04-30, formats=['2026-04-01', '2026-04-02', '2026-04-03', '2026-04-04', '2026-04-05', '2026-04-06', '2026-04-07', '2026-04-08', '2026-04-09', '2026-04-10', '2026-04-11', '2026-04-12', '2026-04-13', '2026-04-14', '2026-04-15', '2026-04-16', '2026-04-17', '2026-04-18', '2026-04-19', '2026-04-20', '2026-04-21', '2026-04-22', '2026-04-23', '2026-04-24', '2026-04-25', '2026-04-26', '2026-04-27', '2026-04-28', '2026-04-29', '2026-04-30']\n\nFeb 2026: raw rows = 640 | duplicates = 4\nMar 2026: raw rows = 670 | duplicates = 17\n\nFeb 2026 status counts: {'Completed': 578, 'Refunded': 35, 'Cancelled': 23}\nMar 2026 status counts: {'Completed': 602, 'Refunded': 29, 'Cancelled': 22}\n\nFeb 2026 nulls:\n Series([], dtype: int64)\nMar 2026 nulls:\n Series([], dtype: int64)\n\nFeb 2026 numeric summary:\n         quantity  unit_price  discount_pct\ncount  636.000000  636.000000    636.000000\nmean     2.567610  161.960126      5.542453\nstd      1.987398  150.128095      7.299860\nmin      1.000000    5.990000      0.000000\n25%      1.000000   42.990000      0.000000\n50%      2.000000  107.990000      0.000000\n75%      3.000000  278.990000     10.000000\nmax     10.000000  636.990000     25.000000\n\nMar 2026 numeric summary:\n         quantity  unit_price  discount_pct\ncount  653.000000  653.000000    653.000000\nmean     2.480858  166.182956      4.931087\nstd      1.809574  147.747503      6.925535\nmin      1.000000    5.990000      0.000000\n25%      1.000000   49.990000      0.000000\n50%      2.000000  112.990000      0.000000\n75%      3.000000  278.990000     10.000000\nmax     10.000000  636.990000     25.000000\n",
+                "id": "call_15512607189344334174"
+              }
+            },
+            {
+              "executableCode": {
+                "language": "PYTHON",
+                "code": "def exact_rev(row):\n    q = Decimal(str(row['quantity']))\n    p = Decimal(str(row['unit_price']))\n    d = Decimal(str(row['discount_pct']))\n    return q * p * (Decimal('1') - d / Decimal('100'))\n\nfeb['net_rev_dec'] = feb.apply(exact_rev, axis=1)\nmar['net_rev_dec'] = mar.apply(exact_rev, axis=1)\n\nfeb_comp = feb[feb['status'] == 'Completed']\nmar_comp = mar[mar['status'] == 'Completed']\n\nfeb_rev = feb_comp['net_rev_dec'].sum()\nmar_rev = mar_comp['net_rev_dec'].sum()\ndiff = mar_rev - feb_rev\npct_change = (diff / feb_rev) * Decimal('100')\n\nprint(f\"Feb 2026 Net Revenue (exact): {feb_rev:.4f} -> rounded: ${feb_rev.quantize(Decimal('1'), rounding=ROUND_HALF_UP):,}\")\nprint(f\"Mar 2026 Net Revenue (exact): {mar_rev:.4f} -> rounded: ${mar_rev.quantize(Decimal('1'), rounding=ROUND_HALF_UP):,}\")\nprint(f\"Dollar change (exact):        {diff:+.4f} -> rounded: ${diff.quantize(Decimal('1'), rounding=ROUND_HALF_UP):+,}\")\nprint(f\"Percentage change (exact):    {pct_change:+.6f}% -> rounded: {pct_change.quantize(Decimal('0.1'), rounding=ROUND_HALF_UP):+}%\")\n\n# Also check difference of rounded dollar totals\nfeb_r = feb_rev.quantize(Decimal('1'), rounding=ROUND_HALF_UP)\nmar_r = mar_rev.quantize(Decimal('1'), rounding=ROUND_HALF_UP)\nprint(f\"Check rounded(Mar) - rounded(Feb): {mar_r - feb_r:+,}\")\n\n# Check cent-rounded line sums\nfeb_cents = feb_comp['net_rev_dec'].apply(lambda x: x.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)).sum()\nmar_cents = mar_comp['net_rev_dec'].apply(lambda x: x.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)).sum()\ndiff_cents = mar_cents - feb_cents\npct_cents = (diff_cents / feb_cents) * Decimal('100')\nprint(f\"\\nCent-rounded line sums:\")\nprint(f\"Feb: {feb_cents}, Mar: {mar_cents}, Diff: {diff_cents:+.2f} (${diff_cents.quantize(Decimal('1'), rounding=ROUND_HALF_UP):+,}), Pct: {pct_cents:+.4f}% ({pct_cents.quantize(Decimal('0.1'), rounding=ROUND_HALF_UP):+}%)\")\n\n# Check duplicates removed in Feb & Mar by status\nprint(\"\\nFeb duplicates by status:\", feb_raw[feb_raw.duplicated()]['status'].value_counts().to_dict())\nprint(\"Mar duplicates by status:\", mar_raw[mar_raw.duplicated()]['status'].value_counts().to_dict())\n",
+                "id": "call_4199955903994315723"
+              },
+              "thoughtSignature": "EsUICsIIAVjVB3vSQrECoOO9naQR3mYuZnnxGI8WjWxHdPxOHroe3OnGezmA4mUoS+Y3N1FoFuqcgEMkCE143G7AIxNgBx4kLLXFN8BI0D3ELaZ9XiIkGOcw2m8AjLMM+j0WO/U066UQVcuseETcj1JV4ZZUcmTJaO414cpBG4mAB9kpxZr7Dl4Zgrrg1oAr3V2UfJ4T9f9+Yy2CBKATLdqAv+ysSWJX05J3GCwTfFSKI7qnjqimHnqW9pPtqkTrrnw47D3N/Qker6wfXMutqJVdtFZyGjL/NJsHQVlHvTOoVUApuKYQ/3zzhFY1kCfTu6tizBVWF9wpUEk5f8RTSqZt3IGcuISfk2Ieg1y6sVox2z2x/6flns1uLavAEzw/fjUNsX0OKo+OjZjqZE/Yxqka57+IhFtH2ZX6n+ne2/JQizmgD3Ri6DeR5yVV9Bph4FRuRiO8YU6OXq3lYn+5Ifom1aZ27kBkupG/T1Ew3Ga/y6csPiwDOXjLJuUW5HhgjXY6y/TkEU+mFpUkuyyzPFYYrgaOOkf04Wal+UXF/7ay/WT2Rf5TkleaBpL8MEJX/7exmUdWYd6zN6qPYvqsYZ2fvIYV9nZArqRoABpS+ILkhLQPcyPJLexKz8nBa41vHpSoyyvaRGIZehlbICOLDda/cDISv3zSLFEkcLgCQ2Sa6mFmbdAeOLDupte/HUSHv+yeUT6/yTkM0mXOvoqARLIvXWHJorIMDaxQ5qlRFwEWgoWdTKhyO/D3nwdsxM7YA4tnLoQU5JXysfbrJReWwdY8V+WlDhkLNDY/zvIxpt/TugSvhL2uTscI74yjEd4u2WRQSyzdGvtYu2zpi3U2ne+MnZeMW4MHob0glVxcoQ8DG4yX8wn/KiT0Hjux1RHma2lv2TMfDvPulBGXI4ge0L7TQcksdf9KlgRCsGpf/m0BtmI6Sbe0/MSXtgmnSFnWpqMsofpDmDaThFHzCewfsKRxbyHTmZsWjl+CMi2jbFu/inMavfc+oNinlTa73IwuecZrsrtZtmCtJj73RGghICEuHNTtxqfsv3E1qaW2QnjCkMQ7lqm9270SPe5Lj731UwdAMu5Y9vi4SZfNgS6L5JsO4KumB0RMxZQPaOFVPFyLXBvVguQZeqeU/esOSzgoj6QgjiBEoW6d9gl0Ek+Zo7oTn6WkHrxWJS0+VKkUkA+7AK8E2NTc9Aa1izH/2jOhsyyZwTqunI9km5ATRL3/2rzU/Ih0cwUOqaLU7kijB39WXd0oxY37QpbS4/2zJ/bS5NnRCm+yj8LsuUW5DYklNxZBYfui8ux3kTkgRIKPAKy9TyE8khlWuadsw2yV4c/CVcp0Ft9SQkAlCwiDvUw4FLNrE8xPC+PB87kh4Re9efS8KlD4+ySZwFkktx1nhArJlEJK5/KoNvjYl1humv8Fz05NpbqqZ4J9oHZYw0LIEK1Zmr/fCGdHSQ=="
+            },
+            {
+              "codeExecutionResult": {
+                "outcome": "OUTCOME_OK",
+                "output": "Feb 2026 Net Revenue (exact): 224083.8275 -> rounded: $224,084\nMar 2026 Net Revenue (exact): 245096.9875 -> rounded: $245,097\nDollar change (exact):        +21013.1600 -> rounded: $+21,013\nPercentage change (exact):    +9.377366% -> rounded: +9.4%\nCheck rounded(Mar) - rounded(Feb): +21,013\n\nCent-rounded line sums:\nFeb: 224083.50, Mar: 245096.75, Diff: +21013.25 ($+21,013), Pct: +9.3774% (+9.4%)\n\nFeb duplicates by status: {'Refunded': 2, 'Completed': 2}\nMar duplicates by status: {'Completed': 14, 'Refunded': 3}\n",
+                "id": "call_4199955903994315723"
+              }
+            },
+            {
+              "text": "From February 2026 to March 2026, net revenue **increased by $21,013**, or **+9.4%**.\n\n| Period | Completed Lines (Deduplicated) | Net Revenue |\n| :--- | ---: | ---: |\n| **February 2026** | 578 | $224,084 *(exact: $224,083.83)* |\n| **March 2026** | 602 | $245,097 *(exact: $245,096.99)* |\n| **Change (Mar vs. Feb)** | +24 | **+$21,013 (+9.4%)** |\n\n### Data Cleaning & Methodology Notes\n1. **Date Format Normalization:** All March 2026 rows (`SO-105332` through `SO-105721`) are formatted as **`DD/MM/YYYY`** (`01/03/2026`–`31/03/2026`) rather than the `YYYY-MM-DD` format used in all other months. Parsing them as `DD/MM/YYYY` restores all 31 days of March 2026 in exact chronological order by `order_id`.\n2. **Deduplication:** Removed **4 exact duplicate rows** in February 2026 (2 `Completed`, 2 `Refunded`) and **17 exact duplicate rows** in March 2026 (14 `Completed`, 3 `Refunded`).\n3. **Order Status:** Included only **`Completed`** order lines, excluding `Cancelled` (23 in Feb, 22 in Mar) and `Refunded` (35 in Feb, 29 in Mar) lines.\n4. **Exact Calculation:**\n   - Dollar change: `$245,096.9875 − $224,083.8275 = +$21,013.1600` → **+$21,013**\n   - Percentage change: `21,013.1600 / 224,083.8275 = +9.3774%` → **+9.4%**"
+            },
+            {
+              "text": "",
+              "thoughtSignature": "ErwHCrkHAVjVB3uIp70hCD1tsN5VYrjUEMqlmH2f1NeiIPOOc3Efne8uWi3Hb011NcMb/+59jzQhnmhkZa9KEDCdckxaATxprb9dsUmh9Gwj8ozniHYmSGsKTumfOaLfOglCkVVM+NDCk9sw/9HrSYFyygxJMcIPluN2YC2KKu/yvA8Wzfzww8nE0gtlAghh9tkj0qqgGlChV/xxIwV0UzVoCVSWjI/Ni5a282XawhgRm0xXomdgEKsDWiTogZwDH3PTYpEF4L559z+u85ZuFyV6cKSLYunIKUYuAxn2OSxRe+lZkblf8A6BqflENihyYb9EFyomYR0K3df1DH3XcbBPx85UqtOydhk+5kngBV182I4xzM9dx7384eWiM2x9Fh7lp4mLRcdMpy9Nhv6b9VOVQckXpCG8VfDNGW0sLcS1YlwIQmmEm5L4tWUHSI3pp1YOkBX/ZKOtlmwKjbA/3I/iTDvYM3NTlc0JEjAi0cb/rUkjwb3ZTx7DmkP6x9LrZF+XumyYcZ8NDp83movszdWgD1MMTb2VPCpvw6daoBcQRz0+enRBt9wHptyKZ6M2RNnU5+nhdn73fQJPNbCPR4g3TdVhjv5oIKnR/7qFKBSeOFPou+xJ35HWz43OGBIwiP6Ln3zdmxbvBjEYjeDRaI2uxm5koJR3zHDXA8nEJB9BinktsQNh5EG2gHUlWb8+CpcpJhTKtlXVq9r5Mc318J6C3ThQt7tV6k60Ozz3vQ2rqnxQS1ZNBINdaCoSHYv/MtzDjhZoAXQKHbcZrqjiI33uQY9t9NCU09fg3rHZ5MOzbpSOrfTzKggjCHJI6z01HBmu4L+Q6oCHTcywWRI0VBhe7xBL2G6Zxb+ewmcbk7AR5XXG8j6Bn267aN99nvqqOHOgmjZZKWlRUsaBqzmjhlywgot2RWaXOMoq43wDJ+sdHtb8YEjK/l7tZP16aF+QwBx+wsg88CjcmdnT/E1WLZ3AzuJ5ZBBf4h8o2TmiHN1msi5FXpusLYnvZ8AbnShbElnIGNvVST6rb6mwbuwBmA52FokJsqvy98eySU19DLBzGzcGDf+mwA6EjdCXfhHCRlWFlvK2lAUhIi22gepRSjo5ZirrxCrNRFbDV+ewg3/9PwkIcoBRNbbEko7VY1HNXM0IioacJCRv7nutNxBIvHs90QY09pgbADRbbf0abjlM4XSEYmIT+MdtPYZ0kfqcIgMHwgkTHDhqOgQAHX6KQIczq4ORBaNZfWJ2EbLmMuv/1+xgf2yH75geDSgpZRs="
+            }
+          ]
+        },
+        "finishReason": "STOP"
+      }
+    ]
+  }
+}

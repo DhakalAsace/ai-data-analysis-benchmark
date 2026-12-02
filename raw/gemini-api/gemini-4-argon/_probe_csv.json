@@ -1,0 +1,102 @@
+{
+  "note": "Throwaway probe, not a benchmark question.",
+  "question": "How many units are there in total in the attached file? Run code on the file to check.",
+  "summary": {
+    "model": "gemini-4-argon",
+    "file": "probe.csv",
+    "http_status": 200,
+    "elapsed_seconds": 10.1,
+    "attempts": 1,
+    "model_version": "gemini-4-argon",
+    "code_blocks_executed": 1,
+    "code_outcomes": [
+      "OUTCOME_OK"
+    ],
+    "answer_mentions_12": true,
+    "usage": {
+      "promptTokenCount": 264,
+      "candidatesTokenCount": 96,
+      "totalTokenCount": 723,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 264
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 96
+        }
+      ],
+      "toolUsePromptTokenCount": 363,
+      "toolUsePromptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 363
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "error": null
+  },
+  "response": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "executableCode": {
+                "language": "PYTHON",
+                "code": "import pandas as pd\n\n# Read the CSV file\ndf = pd.read_csv('input_file_0.csv')\n\n# Calculate the total units\ntotal_units = df['units'].sum()\nprint(f\"Total units: {total_units}\")\n",
+                "id": "call_3210417378755309421"
+              },
+              "thoughtSignature": "EqgBCqUBAVjVB3uFAdXWMaag6vKz1LhSP7Teu/Dxsr8AXObu92BKvvuMgB+noH74QYdI4vR4Z+B7g1WtBEipraQviFphQQ3Om5lTaRGtOM7+IV9qCNhLxz5z4RQcPO/smxg9HZAP+M3MDvfVopeLZ5SReGhEgzzgNws3Pkw4E14jKgwtkkzVsLKtuQrP0IxJ4qQ7rs/O+p6VYMOMNrceuFXuz9RBHouwP72r"
+            },
+            {
+              "codeExecutionResult": {
+                "outcome": "OUTCOME_OK",
+                "output": "Total units: 12\n",
+                "id": "call_3210417378755309421"
+              }
+            },
+            {
+              "text": "There are a total of **12** units in the attached file.",
+              "thoughtSignature": "EqcBCqQBAVjVB3uy9wJ2fizrBQddN2vmgNaZy5kG+GYl6bNaHz77Nybj096I7UcskLXQ9CIm1MIP2I4NG8q/WA9Xjxg88eyDW9H+kSU/oMZxjr0ZkaVPdlYpp4I5kMM9pPO0NW00hO1Wa8yDGGTQyHGigmGBxpacwoyLGhhyqf6tdZgKM6cvtl1UQKdRfKnTwO5BGEa85IZ7+Gm82zufNUT7HM3AZ6mAK3M="
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 264,
+      "candidatesTokenCount": 96,
+      "totalTokenCount": 723,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 264
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 96
+        }
+      ],
+      "toolUsePromptTokenCount": 363,
+      "toolUsePromptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 363
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-4-argon",
+    "responseId": "ef0Pa9GtMaiiytMP_a20oAo"
+  }
+}

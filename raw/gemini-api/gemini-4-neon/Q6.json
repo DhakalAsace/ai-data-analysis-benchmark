@@ -1,0 +1,86 @@
+{
+  "question_id": "Q6",
+  "question": "What percentage of the responses have no NPS score? Give it to two decimal places.",
+  "file": "nps_survey.csv",
+  "file_sent_as": {
+    "method": "inline_data",
+    "mime_type": "text/csv",
+    "converted_from_xlsx": false,
+    "bytes": 134743,
+    "sha256": "9902ca6ca6183b4aeb776d01d1a5762f107e5195a0ae774a6d3bbceab42b8edf"
+  },
+  "label": "Gemini API, gemini-4-neon, code execution tool",
+  "model": "gemini-4-neon",
+  "chat_turn": 3,
+  "started_at_utc": "2026-12-02T11:29:31Z",
+  "elapsed_seconds": 7.2,
+  "attempts": 1,
+  "http_status": 200,
+  "response": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "executableCode": {
+                "language": "PYTHON",
+                "code": "import pandas as pd\ndf = pd.read_csv('input_file_0.csv')\ntotal = len(df)\nmissing = df['nps_score'].isna().sum()\npct = missing / total * 100\nprint(f\"Missing: {missing} / {total} = {pct:.6f}% -> {pct:.2f}%\")\n",
+                "id": "call_8527032550599882251"
+              },
+              "thoughtSignature": "EqcCCqQCAVjVB3t/CuNnu3UBGPsxF9YK4mB184G5O9lydYQNOa7JgIGEgPf4XnPyAr4igROGBe3sEpAzFi4N3ZzOh8VuuAIbCz5fPZGf8S25a1QtxQSwADho58MXa96wI7RfZScxkS6Q846vEdHLq7TJL4x9KvvpovI4/vcaLOCMGDrgSqSZTPwO/w2W0jZXWONZ7A1N5WNZwk7O0qxVXiMPB5XInOmNAQXzFBBHIceQe7zzSzIHL2yTeDjKGZlG/ZI3bbeJClVkUGTycc5I92kiiBlGFysbrSnEKwx/H2vVpNYQDc8SR+x1YkZtQxGANtx99qWdAmD6OQ20iExgiBZhOyEWA2oGSf4YliAnbJLo0ENRWlLoVj60ze5jfdJbsJjG+opgTCQODQ=="
+            },
+            {
+              "codeExecutionResult": {
+                "outcome": "OUTCOME_OK",
+                "output": "Missing: 103 / 2500 = 4.120000% -> 4.12%\n",
+                "id": "call_8527032550599882251"
+              }
+            },
+            {
+              "text": "**4.12%** of the responses have no NPS score (**103** out of **2,500** total responses).",
+              "thoughtSignature": "EoYCCoMCAVjVB3s8cNQ6iGqyRPE6qqGPkrt1rmk9G5h3tY90bWc+hu6L/gUFdx3bJ638ohS6pppXYpOTFahqJyWGh/exEanUdZglELAo5WVOlaDHsX1RwfG5pZdhyM/W0PhkIkXhPycpBVnZpNpBag14i2orORiwMuZvxY0/qMf9nyXBlAmfNLOjQqltAV1uBmr4ZvJNO4BOT+Mj+k41uglYWJvccO/fKjfWg03Ge8ze8bPW/u8aahN8a0CRor7bhDQHeaxwljOLRGRJhpGNVFmfymy6vCOiHxmbDRSccLwuUD/CArLlMZRfXHZcJYoZV2IBDP5vNA28hosaML0aojFhHx3JJAFRjQ=="
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 110582,
+      "candidatesTokenCount": 127,
+      "totalTokenCount": 221526,
+      "cachedContentTokenCount": 216757,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 110582
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 216757
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 127
+        }
+      ],
+      "toolUsePromptTokenCount": 110752,
+      "toolUsePromptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 110752
+        }
+      ],
+      "thoughtsTokenCount": 65,
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-4-neon",
+    "responseId": "HAEQa9m8FLep5NoP6LzqiAk"
+  }
+}

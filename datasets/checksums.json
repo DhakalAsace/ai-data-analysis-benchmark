@@ -1,0 +1,32 @@
+{
+  "seed": 20261202,
+  "library_versions": {
+    "python": "3.12.10",
+    "numpy": "2.5.2",
+    "pandas": "3.0.5",
+    "openpyxl": "3.1.5"
+  },
+  "files": {
+    "sales_orders.xlsx": {
+      "sha256": "6de8dcc58c4ceadc0bfdbac5fcc0f48aa0528c0686cf090a69beac7176ee973b",
+      "content_sha256": "cea132334d3cc9c5e172f7f257d9e1e73d64cd555e3630fefa75d0e2943d241b",
+      "rows": 12180,
+      "columns": 12,
+      "size_bytes": 596704
+    },
+    "nps_survey.csv": {
+      "sha256": "9902ca6ca6183b4aeb776d01d1a5762f107e5195a0ae774a6d3bbceab42b8edf",
+      "content_sha256": "44146e412af7fd87a07b5eea288bc0c0a8befc3dc30efd55fdf6e6a2bd8945ab",
+      "rows": 2500,
+      "columns": 8,
+      "size_bytes": 134743
+    },
+    "search_console_export.csv": {
+      "sha256": "c4ecb746920270d5250d9d4a48ca467b4d793ec90d60d4797fc1c3c59cb0da47",
+      "content_sha256": "5214fd78b96c03bbac12183f33b171197256492b05cde346cd41786cffc4bf5e",
+      "rows": 8052,
+      "columns": 7,
+      "size_bytes": 831573
+    }
+  }
+}

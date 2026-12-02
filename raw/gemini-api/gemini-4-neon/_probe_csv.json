@@ -1,0 +1,104 @@
+{
+  "note": "Throwaway probe, not a benchmark question.",
+  "question": "How many units are there in total in the attached file? Run code on the file to check.",
+  "summary": {
+    "model": "gemini-4-neon",
+    "file": "probe.csv",
+    "http_status": 200,
+    "elapsed_seconds": 27.9,
+    "attempts": 1,
+    "model_version": "gemini-4-neon",
+    "code_blocks_executed": 1,
+    "code_outcomes": [
+      "OUTCOME_OK"
+    ],
+    "answer_mentions_12": true,
+    "usage": {
+      "promptTokenCount": 267,
+      "candidatesTokenCount": 94,
+      "totalTokenCount": 895,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 267
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 94
+        }
+      ],
+      "toolUsePromptTokenCount": 448,
+      "toolUsePromptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 448
+        }
+      ],
+      "thoughtsTokenCount": 86,
+      "serviceTier": "standard"
+    },
+    "error": null
+  },
+  "response": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "executableCode": {
+                "language": "PYTHON",
+                "code": "import pandas as pd\n\ndf = pd.read_csv('input_file_0.csv')\nprint(df)\ntotal_units = df['units'].sum()\nprint(f\"Total units: {total_units}\")\n",
+                "id": "call_12361387676476602734"
+              },
+              "thoughtSignature": "EqsDCqgDAVjVB3sLun5jJtN57HPqbfI8f69MFCQHKU9EZepNR5fnA9iBUC7oPr3zzWrXaemAnabeMLpTZWN9cDjTSzlht2y73jEVbMolDT116Mog4g9XZO3k+K+EAxmPnDtcCrR1ps78JKrED68uFBKzAy+CTkUUZGQx5q+lWvsNYlx6Ilr1ujAxErmZ/NKKi31JfnVOCwXKjPFoW8Hf4sZxUqlfpQPrbNi4vIxsJS9BacpBmpZoU4EgisbqCp4on9dZSf4d3ZupZnyKJhFkqUH7Of7krRS6I/IkxdAzFU+V70mPYsZljOBx9U6ejAj4rjO6n9mc5VfLkfqWp3onHTP93nNjhJY2gJcgsE7EvotqMKvuJtl9EnfwOCoOzOrSWOCOep9UsAjp2r0OE9Qm+xOFZIYaCWQTvy80PSr5pmX/bV4Hs1oSYlwpbduEJPRV/e+Iv6a/vblUJFh+1hXIJyCAtnNyL3jXj1u2PCioWPOAA2bCdvP9/NDYxhiTbRYmO/0nJ7MN3e8UAAS02m/dkBe7hPsksN98o7D8QwZ9DpDDU9aidTJHYmCiIo0HYA=="
+            },
+            {
+              "codeExecutionResult": {
+                "outcome": "OUTCOME_OK",
+                "output": "    item  units\n0  alpha      3\n1   beta      4\n2  gamma      5\nTotal units: 12\n",
+                "id": "call_12361387676476602734"
+              }
+            },
+            {
+              "text": "There are **12** units in total in the attached file (`3 + 4 + 5 = 12`).",
+              "thoughtSignature": "EvYBCvMBAVjVB3vsQ9x8YgYqkslJQuuiRN7OngtfbUBwPZjJTgfUXKbVp2EWQXVprUFgYawjX15lkPwne3XW3aDssYgnxh9XujdmlRJrMiC9JrApBS/xTMwKS1E+eQk8x9YKxUcsmYm9x4ZBn1wWLu4CNoJQztzN/cen1HPwuBePD745kEO89p2hnxvphtiOdQ67DbhZ2YsIp5HKtSWW111yvZRQ7PNy2YHo4JuLTK43JPOZzzohRHUSjDXetYp5YCa9cFAGyoZQj1l4qDSzcBv8f1Bb/IDCWFyRNpcbdCa4oZfngDETffSbMuBOnHrcQyDnZUPmjtiZ"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 267,
+      "candidatesTokenCount": 94,
+      "totalTokenCount": 895,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 267
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 94
+        }
+      ],
+      "toolUsePromptTokenCount": 448,
+      "toolUsePromptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 448
+        }
+      ],
+      "thoughtsTokenCount": 86,
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-4-neon",
+    "responseId": "Xf0Pa7i1LKDHxdIPjJ_PmAk"
+  }
+}

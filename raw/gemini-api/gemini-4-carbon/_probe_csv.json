@@ -1,0 +1,102 @@
+{
+  "note": "Throwaway probe, not a benchmark question.",
+  "question": "How many units are there in total in the attached file? Run code on the file to check.",
+  "summary": {
+    "model": "gemini-4-carbon",
+    "file": "probe.csv",
+    "http_status": 200,
+    "elapsed_seconds": 9.1,
+    "attempts": 1,
+    "model_version": "gemini-4-carbon",
+    "code_blocks_executed": 1,
+    "code_outcomes": [
+      "OUTCOME_OK"
+    ],
+    "answer_mentions_12": true,
+    "usage": {
+      "promptTokenCount": 264,
+      "candidatesTokenCount": 92,
+      "totalTokenCount": 697,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 264
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 92
+        }
+      ],
+      "toolUsePromptTokenCount": 341,
+      "toolUsePromptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 341
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "error": null
+  },
+  "response": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "executableCode": {
+                "language": "PYTHON",
+                "code": "import pandas as pd\n\ndf = pd.read_csv('input_file_0.csv')\ntotal_units = df['units'].sum()\nprint(total_units)\n",
+                "id": "call_16739733882839576484"
+              },
+              "thoughtSignature": "EqoBCqcBAVjVB3uH4vCK08ruw6xCSIPnIvdjAzVfxEXJmfHgjUribsDP66MSRIGF4Gyv9hTMzGh/aFNw5lLjygQLuMxrYtP59pCHFfklScWa4N4cFJT4EB4dep9RXgsSL7O2kHKjtk7Jj6DAzt6YBP8zZE4w77n+Kjxf9eTvIHgRYmNgC1VEsZjWsRcZ8CUapTIdd+Y2sffwnxv+JSPtDrxV7l8cZzUOZjxmJBU="
+            },
+            {
+              "codeExecutionResult": {
+                "outcome": "OUTCOME_OK",
+                "output": "12\n",
+                "id": "call_16739733882839576484"
+              }
+            },
+            {
+              "text": "There are **12** units in total in the attached file (alpha: 3, beta: 4, gamma: 5).",
+              "thoughtSignature": "EqoBCqcBAVjVB3sP94goyQoZ0DshO0kGejWTqBNWZGhIIz4e8kbTvFY2ZcPbt5cOwVikqKV+PS7E9x7iRezVrp+RQKZbilT3oU0fc+mF1jYf+8ZkDdZ//8YaKsae2TzPcjzS7kJyaCVHX5ZB0s5kmJkhLjxNs09M04KvyzQI5GovH6/kIGZLVpHg9TGkXpV82lD2acQKukF2eOFJMuyNAsXlDSwhgB7qvOncqb4="
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 264,
+      "candidatesTokenCount": 92,
+      "totalTokenCount": 697,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 264
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 92
+        }
+      ],
+      "toolUsePromptTokenCount": 341,
+      "toolUsePromptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 341
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-4-carbon",
+    "responseId": "hP0Pa8CvBtLnytMPo5eHiQ8"
+  }
+}
